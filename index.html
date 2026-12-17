@@ -34,6 +34,8 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .hero-icon{flex:none;width:clamp(70px,22vw,220px);height:clamp(70px,22vw,220px);border:1px solid #b9934c;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:clamp(32px,9vw,90px);font-weight:950;letter-spacing:-.09em;transform:rotate(-10deg);box-shadow:0 0 0 10px #cfa54e0a,inset 0 0 0 6px #cfa54e11}
 .location{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 26px;color:var(--muted);font-size:13px}
 .location strong{color:var(--text)}
+.track{margin:14px 0 26px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:15px}
+.track h2{margin:0;font-size:20px}.track-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.track form{display:grid;gap:9px;margin-top:12px}.track-id{font-size:12px;overflow-wrap:anywhere;color:var(--muted);margin:10px 0}.track-result{font-weight:850;color:var(--gold);font-size:19px;margin:5px 0}.track-steps{display:grid;gap:8px;margin:14px 0 4px}.track-step{border-left:2px solid #45413a;padding:3px 10px;font-size:13px;color:var(--muted)}.track-step.done{border-color:#8cb895;color:#a7d3b0}.track-step.current{border-color:var(--gold);color:var(--gold);font-weight:800}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .sync{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .sync button{border:1px solid #6d5a32;background:transparent;color:var(--gold);font-size:12px;border-radius:10px;padding:5px 10px;font-weight:750}
@@ -104,6 +106,16 @@ input[type=radio]{accent-color:var(--gold)}
  <div id="demoNotice" class="notice"><strong>Versão de demonstração.</strong> Cardápio integrado ao painel. Envie apenas pedidos fictícios para testar; não recebe pedidos reais.</div>
  <section class="hero"><div><h1>Deu fome?<br><span>Vai de ROT10.</span></h1><p>Escolha seu lanche, monte seu pedido e decida entre entrega ou retirada.</p></div><div class="hero-icon" aria-hidden="true">10</div></section>
  <div class="location"><strong>Balneário Camboriú – SC</strong><span>•</span><span>Entrega e retirada</span></div>
+ <section class="track" id="tracking">
+  <div class="track-head"><h2>Acompanhe seu pedido</h2><button class="secondary" id="toggleTrack" type="button">Consultar</button></div>
+  <div id="trackingBody" hidden>
+   <form id="trackForm"><label class="field">Código do pedido de teste<input id="trackInput" placeholder="Cole o identificador do pedido" required maxlength="36" autocomplete="off"></label><button id="lookup" class="primary" type="submit">Consultar status</button></form>
+   <p class="track-id" id="trackId"></p>
+   <p class="track-result" id="trackResult" role="status" aria-live="polite"></p>
+   <div class="track-steps" id="trackSteps"></div>
+   <p class="muted">Atualização automática a cada 10 segundos enquanto esta página estiver aberta e visível.</p>
+  </div>
+ </section>
  <div class="section-head"><h2>Cardápio</h2><div class="sync"><span class="muted" id="productCount"></span><button id="refreshMenu" type="button">Atualizar</button></div></div>
  <p id="menuStatus" class="sync-status" role="status" aria-live="polite">Carregando cardápio...</p>
  <div class="controls">
@@ -140,6 +152,7 @@ input[type=radio]{accent-color:var(--gold)}
    <pre id="orderPreview"></pre>
    <button class="secondary full" id="copyOrder">Copiar resumo</button>
    <button type="button" class="primary full" id="sendOrder" hidden>Enviar pedido de teste</button>
+   <button type="button" class="primary full" id="trackSent" hidden>Acompanhar pedido</button>
   </section>
   <p id="status" role="status" aria-live="polite"></p>
  </div>
@@ -195,7 +208,7 @@ function subtotal(){return lines().reduce((n,l)=>n+l.product.priceCents*l.quanti
 function mode(){return form.elements.mode.value;}
 function fee(){return mode()==='pickup'?0:CONFIG.deliveryFeeCents;}
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(cart));}catch{}}
-function invalidate(){if(sending)return;preparedOrder=null;requestId=null;$('preview').hidden=true;$('status').textContent='';}
+function invalidate(){if(sending)return;preparedOrder=null;requestId=null;$('preview').hidden=true;$('trackSent').hidden=true;$('status').textContent='';}
 function change(id,delta){
  if(!menuReady||menuLoading||sending||!productById.has(id))return false;
  if(delta>0&&(!cart[id]&&lines().length>=10||cart[id]>=9)){
@@ -328,7 +341,7 @@ $('sendOrder').onclick=async()=>{
   const result=await response.json();
   if(!response.ok)throw new Error(result?.message||'Erro de conexão ('+response.status+').');
   if(result!==sentId)throw new Error('O banco não confirmou o identificador do pedido.');
-  success=true;cart=Object.create(null);persist();
+  success=true;cart=Object.create(null);persist();rememberTracking(sentId);$('trackSent').hidden=false;
   $('orderPreview').textContent=orderText(preparedOrder)+'\n\nPedido fictício registrado: '+sentId;
   $('status').textContent='Pedido de teste recebido! Abra o painel administrativo e toque em Atualizar. Nenhuma compra real foi realizada.';
   $('sendOrder').hidden=true;
@@ -396,6 +409,54 @@ async function loadMenu(){
   menuLoading=false;$('refreshMenu').disabled=false;renderCategories();renderProducts();renderMode();
  }
 }
+// Rastreamento de testes: somente o identificador e o status, sem dados pessoais.
+const TRACK_STORAGE='rot10-last-test-order-v1';
+const TRACK_STATES={received:'Pedido recebido',preparing:'Preparando',ready:'Pronto',out_for_delivery:'Saiu para entrega',delivered:'Entregue',cancelled:'Cancelado'};
+const TRACK_ORDER=['received','preparing','ready','out_for_delivery','delivered'];
+let trackedId='',trackBusy=false,trackVersion=0;
+const validId=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+function rememberTracking(id){
+ if(!validId(id))return;
+ trackedId=id.toLowerCase();trackVersion++;
+ $('trackInput').value=trackedId;$('trackId').textContent='Código: '+trackedId;
+ $('trackResult').textContent='Consultando status...';$('trackSteps').replaceChildren();
+ try{localStorage.setItem(TRACK_STORAGE,trackedId);}catch{}
+ $('trackingBody').hidden=false;$('toggleTrack').textContent='Ocultar';
+}
+function paintTrack(state){
+ const known=Object.prototype.hasOwnProperty.call(TRACK_STATES,state);
+ $('trackResult').textContent=known?TRACK_STATES[state]:'Pedido de teste não encontrado.';
+ $('trackSteps').replaceChildren();
+ if(!known||state==='cancelled')return;
+ const current=TRACK_ORDER.indexOf(state);
+ TRACK_ORDER.forEach((key,i)=>{
+  const text=key==='out_for_delivery'?'Saiu para entrega (se aplicável)':TRACK_STATES[key];
+  $('trackSteps').append(element('div','track-step'+(i<current?' done':i===current?' current':''),(i<current?'✓ ':i===current?'● ':'○ ')+text));
+ });
+}
+async function queryTrack(){
+ if(!trackedId||trackBusy||$('trackingBody').hidden)return;
+ trackBusy=true;$('lookup').disabled=true;
+ const version=trackVersion,id=trackedId;
+ try{
+  const r=await fetch(API_BASE+'/rest/v1/rpc/rot10_test_status',{method:'POST',headers:{apikey:API_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_request:id}),cache:'no-store',redirect:'error'});
+  if(!r.ok)throw new Error('Erro ao consultar pedido.');
+  const status=await r.json();if(version===trackVersion)paintTrack(status);
+ }catch{if(version===trackVersion)$('trackResult').textContent='Não foi possível atualizar. Tente novamente.';}
+ finally{trackBusy=false;$('lookup').disabled=false;}
+}
+$('trackForm').addEventListener('submit',e=>{
+ e.preventDefault();const id=$('trackInput').value.trim();
+ if(!validId(id)){$('trackResult').textContent='Informe um código de pedido válido.';return;}
+ rememberTracking(id);queryTrack();
+});
+$('toggleTrack').onclick=()=>{
+ const open=$('trackingBody').hidden;$('trackingBody').hidden=!open;$('toggleTrack').textContent=open?'Ocultar':'Consultar';if(open)queryTrack();
+};
+$('trackSent').onclick=()=>{dialog.close();$('trackingBody').hidden=false;$('toggleTrack').textContent='Ocultar';queryTrack();$('tracking').scrollIntoView({behavior:'smooth',block:'start'});};
+try{const last=localStorage.getItem(TRACK_STORAGE)||'';if(validId(last)){rememberTracking(last);queryTrack();}}catch{}
+setInterval(()=>{if(document.visibilityState==='visible')queryTrack();},10000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')queryTrack();});
 $('refreshMenu').onclick=loadMenu;
 window.addEventListener('focus',()=>{if(!dialog.open)loadMenu();});
 renderCategories();renderProducts();renderMode();loadMenu();
