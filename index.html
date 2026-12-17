@@ -101,7 +101,7 @@ input[type=radio]{accent-color:var(--gold)}
  </div>
 </header>
 <main class="wrap">
- <div id="demoNotice" class="notice"><strong>Versão de demonstração.</strong> Cardápio conectado ao painel. Use apenas dados fictícios; não recebe pedidos reais.</div>
+ <div id="demoNotice" class="notice"><strong>Versão de demonstração.</strong> Cardápio integrado ao painel. Envie apenas pedidos fictícios para testar; não recebe pedidos reais.</div>
  <section class="hero"><div><h1>Deu fome?<br><span>Vai de ROT10.</span></h1><p>Escolha seu lanche, monte seu pedido e decida entre entrega ou retirada.</p></div><div class="hero-icon" aria-hidden="true">10</div></section>
  <div class="location"><strong>Balneário Camboriú – SC</strong><span>•</span><span>Entrega e retirada</span></div>
  <div class="section-head"><h2>Cardápio</h2><div class="sync"><span class="muted" id="productCount"></span><button id="refreshMenu" type="button">Atualizar</button></div></div>
@@ -129,23 +129,17 @@ input[type=radio]{accent-color:var(--gold)}
     <label><input type="radio" name="mode" value="pickup"> Retirada</label>
    </div>
    <p class="muted" id="fulfillmentInfo"></p>
-   <p class="muted" id="testHint">Para testar, use apenas dados fictícios. Nenhum pedido será enviado.</p>
-   <label class="field">Nome<input name="customer" maxlength="80" placeholder="Ex.: Cliente teste" required></label>
-   <div id="deliveryFields">
-    <label class="field">Cidade<input value="Balneário Camboriú – SC" readonly></label>
-    <label class="field">Bairro<input name="district" maxlength="100" placeholder="Ex.: Barra"></label>
-    <label class="field">Rua e número<input name="address" maxlength="150" placeholder="Ex.: Rua teste, 123"></label>
-    <label class="field">Complemento (opcional)<input name="extra" maxlength="100" placeholder="Apartamento, referência..."></label>
-   </div>
+   <p class="muted" id="testHint">O pedido de teste usará um nome e endereço fictícios fixos. Não informe dados pessoais.</p>
+   <div class="notice" style="margin-top:12px"><strong>Cliente Teste ROT10</strong><br><span id="testAddress">Endereço fictício em Balneário Camboriú.</span></div>
    <label class="field">Pagamento<select name="payment" required><option value="">Selecione</option><option>Pix</option><option>Cartão na entrega ou retirada</option><option>Dinheiro</option></select></label>
-   <label class="field">Observações (opcional)<textarea name="notes" maxlength="300" rows="3" placeholder="Ex.: sem cebola"></textarea></label>
+   
    <button type="submit" class="primary full" id="prepareOrder">Simular pedido</button>
   </form>
   <section id="preview" hidden>
    <div class="form-title">Resumo do pedido</div>
    <pre id="orderPreview"></pre>
    <button class="secondary full" id="copyOrder">Copiar resumo</button>
-   <button class="primary full" id="sendOrder" hidden>Continuar no WhatsApp</button>
+   <button type="button" class="primary full" id="sendOrder" hidden>Enviar pedido de teste</button>
   </section>
   <p id="status" role="status" aria-live="polite"></p>
  </div>
@@ -183,10 +177,10 @@ let cart = Object.create(null);
 try {
  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
  if(saved && typeof saved==='object') for(const [id,qty] of Object.entries(saved)){
-  if(id.length<=200 && Number.isInteger(qty) && qty>0 && qty<=99) cart[id]=qty;
+  if(id.length<=200 && Number.isInteger(qty) && qty>0 && qty<=99) cart[id]=Math.min(qty,9);
  }
 } catch{}
-let activeCategory='Todos', preparedOrder=null;
+let activeCategory='Todos', preparedOrder=null, requestId=null, sending=false;
 const dialog=$('cartDialog'), form=$('checkout');
 function element(tag,cls,content){
  const el=document.createElement(tag);
@@ -201,12 +195,17 @@ function subtotal(){return lines().reduce((n,l)=>n+l.product.priceCents*l.quanti
 function mode(){return form.elements.mode.value;}
 function fee(){return mode()==='pickup'?0:CONFIG.deliveryFeeCents;}
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(cart));}catch{}}
-function invalidate(){preparedOrder=null;$('preview').hidden=true;$('status').textContent='';}
+function invalidate(){if(sending)return;preparedOrder=null;requestId=null;$('preview').hidden=true;$('status').textContent='';}
 function change(id,delta){
- if(!menuReady||menuLoading||!productById.has(id))return;
- const qty=Math.max(0,Math.min(99,(cart[id]||0)+delta));
+ if(!menuReady||menuLoading||sending||!productById.has(id))return false;
+ if(delta>0&&(!cart[id]&&lines().length>=10||cart[id]>=9)){
+  $('status').textContent='Limite de teste: 10 tipos de produto, 9 unidades por tipo.';
+  $('menuStatus').textContent='Limite de teste: 10 tipos e 9 unidades por tipo.';
+  return false;
+ }
+ const qty=Math.max(0,Math.min(9,(cart[id]||0)+delta));
  if(qty)cart[id]=qty;else delete cart[id];
- persist();invalidate();renderCart();
+ persist();invalidate();renderCart();return true;
 }
 function renderCategories(){
  $('categories').replaceChildren();
@@ -232,7 +231,7 @@ function renderProducts(){
   else placeholder();
   const body=element('div','product-body'), end=element('div','product-end');
   const add=element('button','add','+ Adicionar');add.type='button';add.setAttribute('aria-label','Adicionar '+p.name);
-  add.onclick=()=>{change(p.id,1);add.textContent='Adicionado ✓';clearTimeout(add.timer);add.timer=setTimeout(()=>add.textContent='+ Adicionar',850);};
+  add.onclick=()=>{if(!change(p.id,1))return;add.textContent='Adicionado ✓';clearTimeout(add.timer);add.timer=setTimeout(()=>add.textContent='+ Adicionar',850);};
   end.append(element('strong','price',fmt(p.priceCents)),add);
   body.append(element('h3','',p.name),element('p','',p.description),end);card.append(photo,body);$('products').append(card);
  }
@@ -249,7 +248,7 @@ function renderCart(){
   info.append(element('strong','',p.name),element('span','muted',fmt(p.priceCents*quantity)));
   for(const delta of [-1,0,1]){
    if(delta===0){qty.append(element('span','',quantity));continue;}
-   const b=element('button','',delta===1?'+':'−');b.type='button';b.setAttribute('aria-label',(delta===1?'Aumentar ':'Diminuir ')+p.name);b.onclick=()=>change(p.id,delta);b.disabled=delta===1&&quantity===99;qty.append(b);
+   const b=element('button','',delta===1?'+':'−');b.type='button';b.setAttribute('aria-label',(delta===1?'Aumentar ':'Diminuir ')+p.name);b.onclick=()=>change(p.id,delta);b.disabled=sending||(delta===1&&quantity===9);qty.append(b);
   }
   row.append(info,qty);$('cartItems').append(row);
  }
@@ -257,17 +256,13 @@ function renderCart(){
  $('deliveryCost').textContent=delivery===null?'A combinar':delivery===0?'Grátis':fmt(delivery);
  $('totalLabel').textContent=delivery===null?'Total sem entrega':'Total estimado';
  $('orderTotal').textContent=fmt(sub+(delivery??0));
- $('prepareOrder').disabled=!n||!menuReady||menuLoading;
+ $('prepareOrder').disabled=!n||!menuReady||menuLoading||sending;
  $('openCart').disabled=!menuReady||menuLoading;
  $('topCart').disabled=!menuReady||menuLoading;
 }
 function renderMode(){
  const pickup=mode()==='pickup';
- $('deliveryFields').hidden=pickup;
- for(const name of ['district','address','extra']){
-  form.elements[name].disabled=pickup;
-  form.elements[name].required=!pickup&&name!=='extra';
- }
+ $('testAddress').textContent=pickup?'Retirada simulada no estabelecimento.':'Endereço fictício em Balneário Camboriú.';
  $('fulfillmentInfo').textContent=pickup?(CONFIG.pickupAddress||'Bairro da Barra — endereço exato a confirmar.'):'Entrega somente em '+CONFIG.city+'. Taxa '+(fee()===null?'a combinar.':fmt(fee())+'.');
  renderCart();
 }
@@ -278,11 +273,11 @@ function buildOrder(){
   createdAt:new Date().toISOString(),
   items:lines().map(({product,quantity})=>({id:product.id,name:product.name,unitPriceCents:product.priceCents,quantity})),
   fulfillment:isDelivery?'delivery':'pickup',
-  customer:String(data.get('customer')||'').trim(),
-  address:isDelivery?{district:String(data.get('district')||'').trim(),street:String(data.get('address')||'').trim(),extra:String(data.get('extra')||'').trim(),city:CONFIG.city}:null,
+  customer:'Cliente Teste ROT10',
+  address:isDelivery?{district:'Bairro fictício',street:'Endereço fictício',extra:'',city:CONFIG.city}:null,
   pickupAddress:isDelivery?null:CONFIG.pickupAddress,
   payment:String(data.get('payment')||''),
-  notes:String(data.get('notes')||'').trim(),
+  notes:'',
   subtotalCents:subtotal(),deliveryFeeCents:fee(),totalCents:fee()===null?null:subtotal()+fee()
  };
 }
@@ -294,31 +289,57 @@ function orderText(o){
  else parts.push('Retirada: '+(o.pickupAddress||'Bairro da Barra (endereço a confirmar)'));
  parts.push('Pagamento: '+o.payment);
  if(o.notes)parts.push('Observações: '+o.notes);
- parts.push('',o.demonstration?'Pedido fictício, não enviar ao estabelecimento.':'Aguardando confirmação do estabelecimento.');
+ parts.push('',o.demonstration?'Pedido fictício, destinado apenas ao painel de testes.':'Aguardando confirmação do estabelecimento.');
  return parts.join('\n');
 }
-function whatsappReady(){return false;}
 form.addEventListener('submit',e=>{
- e.preventDefault();if(!menuReady||menuLoading||!count())return;
+ e.preventDefault();if(!menuReady||menuLoading||sending||!count())return;
+ if(lines().length>10||lines().some(l=>l.quantity>9)){$('status').textContent='Limite de teste: 10 tipos de produto e 9 unidades por tipo.';return;}
  const o=buildOrder();
- if(!o.customer||(o.address&&(!o.address.district||!o.address.street))){$('status').textContent='Preencha os campos obrigatórios.';return;}
- preparedOrder=o;$('orderPreview').textContent=orderText(o);$('preview').hidden=false;
- $('sendOrder').hidden=!whatsappReady();
- $('status').textContent=CONFIG.demo?'Simulação pronta. Nenhum pedido foi enviado.':whatsappReady()?'Revise os dados antes de continuar.':'WhatsApp ainda não configurado.';
+ if(!o.payment){$('status').textContent='Selecione a forma de pagamento.';return;}
+ preparedOrder=o;
+ if(!requestId)requestId=crypto.randomUUID();
+ $('orderPreview').textContent=orderText(o);$('preview').hidden=false;
+ $('sendOrder').hidden=false;$('sendOrder').disabled=false;
+ $('status').textContent='Revise o resumo. O banco recalculará os preços ao registrar a simulação.';
  $('preview').scrollIntoView({block:'nearest',behavior:'smooth'});
 });
 form.addEventListener('input',invalidate);
 form.addEventListener('change',()=>{invalidate();renderMode();});
 $('copyOrder').onclick=async()=>{
- if(!preparedOrder)return;
- try{await navigator.clipboard.writeText(orderText(preparedOrder));$('status').textContent='Resumo copiado.';}
- catch{ const area=document.createElement('textarea');area.value=orderText(preparedOrder);$('preview').append(area);area.select();try{if(document.execCommand('copy'))$('status').textContent='Resumo copiado.';else $('status').textContent='Selecione e copie o resumo acima.';}catch{$('status').textContent='Selecione e copie o resumo acima.';}area.remove(); }
+ if($('preview').hidden)return;
+ const summary=$('orderPreview').textContent;
+ try{await navigator.clipboard.writeText(summary);$('status').textContent='Resumo copiado.';}
+ catch{ const area=document.createElement('textarea');area.value=summary;$('preview').append(area);area.select();try{if(document.execCommand('copy'))$('status').textContent='Resumo copiado.';else $('status').textContent='Selecione e copie o resumo acima.';}catch{$('status').textContent='Selecione e copie o resumo acima.';}area.remove(); }
 };
-$('sendOrder').onclick=()=>{
- if(!preparedOrder||!whatsappReady())return;
- // O cliente confirma o envio no WhatsApp; abrir a conversa não confirma a compra.
- window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(orderText(preparedOrder)),'_blank','noopener,noreferrer');
+$('sendOrder').onclick=async()=>{
+ if(!preparedOrder||!requestId||sending||!menuReady)return;
+ sending=true;const sentId=requestId;
+ $('sendOrder').disabled=true;$('prepareOrder').disabled=true;$('closeCart').disabled=true;
+ for(const input of form.querySelectorAll('input,select,textarea'))input.disabled=true;
+ renderCart();$('status').textContent='Registrando pedido fictício...';
+ const payments={'Pix':'Pix','Dinheiro':'Dinheiro','Cartão na entrega ou retirada':'Cartao'};
+ const body={p_items:preparedOrder.items.map(i=>({id:i.id,quantity:i.quantity})),p_fulfillment:preparedOrder.fulfillment,p_payment:payments[preparedOrder.payment],p_request:sentId};
+ let success=false;
+ try{
+  const response=await fetch(API_BASE+'/rest/v1/rpc/rot10_test_order',{
+   method:'POST',headers:{apikey:API_KEY,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',redirect:'error'
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result?.message||'Erro de conexão ('+response.status+').');
+  if(result!==sentId)throw new Error('O banco não confirmou o identificador do pedido.');
+  success=true;cart=Object.create(null);persist();
+  $('orderPreview').textContent=orderText(preparedOrder)+'\n\nPedido fictício registrado: '+sentId;
+  $('status').textContent='Pedido de teste recebido! Abra o painel administrativo e toque em Atualizar. Nenhuma compra real foi realizada.';
+  $('sendOrder').hidden=true;
+ }catch(e){$('status').textContent='Não foi possível confirmar o pedido. '+(e?.message||'')+' Tente novamente com o mesmo resumo para evitar duplicação.';}
+ finally{
+  sending=false;for(const input of form.querySelectorAll('input,select,textarea'))input.disabled=false;
+  $('closeCart').disabled=false;$('sendOrder').disabled=success;renderCart();
+  if(success){preparedOrder=null;requestId=null;}
+ }
 };
+dialog.addEventListener('cancel',e=>{if(sending)e.preventDefault();});
 function openCart(){if(!menuReady||menuLoading)return;renderMode();if(!dialog.open)dialog.showModal();}
 $('openCart').onclick=openCart;$('topCart').onclick=openCart;$('closeCart').onclick=()=>dialog.close();
 $('search').addEventListener('input',renderProducts);
@@ -344,7 +365,7 @@ async function publicRead(path){
  return body;
 }
 async function loadMenu(){
- if(menuLoading||dialog.open)return;
+ if(menuLoading||dialog.open||sending)return;
  menuLoading=true;menuReady=false;menuFailed=false;
  $('refreshMenu').disabled=true;$('menuStatus').textContent='Carregando cardápio...';
  PRODUCTS=[];productById.clear();invalidate();renderProducts();renderCart();
