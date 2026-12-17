@@ -62,7 +62,7 @@ input[type=checkbox]{accent-color:var(--gold);width:19px;height:19px}
 <body>
 <header><div class="shell header"><div class="logo"><span class="mark">10</span><div><b>ROT<span>10</span></b><small>PAINEL ADMINISTRATIVO</small></div></div><button class="alt" id="logout" hidden>Sair</button></div></header>
 <main class="shell">
-<div class="notice"><b>Ambiente de testes.</b> Use apenas pedidos fictícios. O cardápio dos clientes ainda não está conectado ao painel.</div>
+<div class="notice"><b>Ambiente de testes.</b> Use apenas pedidos fictícios. Cardápio conectado. Nenhum pedido comercial é recebido.</div>
 <section id="loginPanel" class="panel login">
 <h1>Acesso restrito</h1>
 <p class="muted">Entre com o usuário administrativo cadastrado no Supabase.</p>
@@ -99,14 +99,15 @@ input[type=checkbox]{accent-color:var(--gold);width:19px;height:19px}
 <div id="productList" class="stack"></div>
 </section>
 <section id="ordersPanel" hidden>
-<div class="section-head"><h2>Pedidos simulados</h2></div>
-<p class="muted">O envio pelo cardápio ainda está bloqueado. Os pedidos fictícios cadastrados no banco aparecerão aqui.</p>
+<div class="section-head"><h2>Pedidos simulados</h2><button class="alt" id="soundBtn" type="button">Ativar som</button></div>
+<p id="orderAlert" class="status" role="status" aria-live="polite">Monitorando pedidos a cada 10 segundos.</p>
+<p class="muted">Pedidos fictícios enviados pelo cardápio aparecem aqui. Atualização automática enquanto o painel estiver aberto.</p>
 <div id="orderList" class="stack" style="margin-top:14px"></div>
 </section>
 <section id="settingsPanel" hidden>
 <div class="panel">
 <h2>Configurações da loja</h2>
-<p class="muted">Configuração de teste. Não altera a versão atual do cardápio.</p>
+<p class="muted">Configuração de teste: as informações públicas aparecem no cardápio após atualização.</p>
 <form id="settingsForm">
 <label class="field">Nome do estabelecimento<input name="business_name" maxlength="100" required></label>
 <label class="field">WhatsApp comercial (DDI + DDD + número)<input name="whatsapp" inputmode="numeric" maxlength="13" placeholder="5547999999999"></label>
@@ -128,11 +129,12 @@ const $=id=>document.getElementById(id);
 const money=cents=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100);
 const states={received:'Recebido',preparing:'Preparando',ready:'Pronto',out_for_delivery:'Saiu para entrega',delivered:'Entregue',cancelled:'Cancelado'};
 let token=null, expiresAt=0, active=false, sessionVersion=0, products=[],orders=[],settings=null,editingId=null,loading=false;
+let orderPolling=false,orderSaving=false,knownOrders=null,sound=null,soundEnabled=false;const orderDrafts=new Map();
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function status(message){$('appStatus').textContent=message;}
 function errorMessage(e){return e instanceof Error?e.message:'Ocorreu um erro.';}
 function resetSession(message=''){
- sessionVersion++;token=null;expiresAt=0;active=false;loading=false;products=[];orders=[];settings=null;editingId=null;
+ sessionVersion++;token=null;expiresAt=0;active=false;loading=false;knownOrders=null;orderDrafts.clear();soundEnabled=false;$('soundBtn').textContent='Ativar som';$('orderAlert').textContent='Monitorando pedidos a cada 10 segundos.';if(sound){sound.close().catch(()=>{});sound=null;}products=[];orders=[];settings=null;editingId=null;
  $('dashboard').hidden=true;$('logout').hidden=true;$('loginPanel').hidden=false;
  $('loginStatus').textContent=message;$('loginForm').reset();$('loginBtn').disabled=false;
  $('productList').replaceChildren();$('orderList').replaceChildren();$('productForm').reset();$('settingsForm').reset();$('productEditor').hidden=true;
@@ -189,7 +191,7 @@ function showTab(tab){
 }
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>showTab(b.dataset.tab);
 async function refresh(){
- if(!active||loading)return;loading=true;$('refresh').disabled=true;status('Atualizando informações...');
+ if(!active||loading||orderPolling)return;loading=true;$('refresh').disabled=true;status('Atualizando informações...');
  try{
   const result=await Promise.all([
    rest('products','select=*&order=created_at.desc&limit=500'),
@@ -198,7 +200,7 @@ async function refresh(){
   ]);
   if(!active)return;
   if(!result.every(Array.isArray)||!result[2].length)throw new Error('Não foi possível carregar as tabelas do projeto.');
-  [products,orders]=result;settings=result[2][0];
+  products=result[0];acceptOrders(result[1]);settings=result[2][0];
   renderProducts();renderOrders();fillSettings();
   status('Atualizado. O painel está conectado.');
  }catch(e){if(active)status(errorMessage(e));}
@@ -268,19 +270,62 @@ function renderOrders(){
   if(o.notes)article.append(el('p','Observações: '+o.notes,'muted'));
   const actions=el('div',undefined,'order-actions'),label=el('label','Status','field'),select=el('select');
   for(const [value,title] of Object.entries(states)){const opt=el('option',title);opt.value=value;select.append(opt);}
-  select.value=o.status;label.append(select);const save=el('button','Salvar status','alt');save.type='button';
+  select.value=orderDrafts.get(o.id)||o.status;select.onchange=()=>orderDrafts.set(o.id,select.value);label.append(select);const save=el('button','Salvar status','alt');save.type='button';
   save.onclick=async()=>{
-   save.disabled=true;status('Atualizando pedido...');
+   if(orderSaving||orderPolling){status('Aguarde a atualização dos pedidos e tente novamente.');return;}orderSaving=true;save.disabled=true;status('Atualizando pedido...');
    try{
     const result=await rest('orders',filter('id',o.id)+'&is_test=eq.true',{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status:select.value})});
     if(!Array.isArray(result)||result.length!==1)throw new Error('Não foi possível alterar o pedido.');
-    await refresh();status('Status do pedido atualizado.');
-   }catch(e){if(active)status(errorMessage(e));}finally{save.disabled=false;}
+    orderDrafts.delete(o.id);await refresh();status('Status do pedido atualizado.');
+   }catch(e){if(active)status(errorMessage(e));}finally{save.disabled=false;orderSaving=false;}
   };
   actions.append(label,save);article.append(actions);list.append(article);
  }
  renderMetrics();
 }
+function acceptOrders(next){
+ const ids=new Set(next.map(o=>o.id));
+ if(knownOrders){
+  const fresh=next.filter(o=>!knownOrders.has(o.id));
+  if(fresh.length){
+   $('orderAlert').textContent=fresh.length===1?'Novo pedido de teste recebido!':fresh.length+' novos pedidos de teste recebidos!';
+   playAlert();
+  }
+ }
+ knownOrders=ids;orders=next;
+ for(const id of orderDrafts.keys())if(!ids.has(id))orderDrafts.delete(id);
+}
+function playAlert(){
+ if(!soundEnabled||!sound||sound.state!=='running')return;
+ try{
+  const now=sound.currentTime;
+  for(const [delay,hz] of [[0,660],[.22,880]]){
+   const osc=sound.createOscillator(),gain=sound.createGain();osc.type='sine';osc.frequency.value=hz;
+   gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(.12,now+delay+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+.2);
+   osc.connect(gain);gain.connect(sound.destination);osc.start(now+delay);osc.stop(now+delay+.22);
+  }
+ }catch{}
+}
+$('soundBtn').onclick=async()=>{
+ if(soundEnabled){soundEnabled=false;$('soundBtn').textContent='Ativar som';return;}
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw new Error();
+  if(!sound)sound=new Audio();await sound.resume();soundEnabled=true;$('soundBtn').textContent='Som ligado';playAlert();$('orderAlert').textContent='Som ativado para novos pedidos enquanto o painel estiver aberto.';
+ }catch{$('orderAlert').textContent='Seu navegador não permitiu o som. Os alertas visuais continuam.';}
+};
+async function pollOrders(){
+ if(!active||loading||orderPolling||orderSaving||document.visibilityState!=='visible')return;
+ orderPolling=true;const version=sessionVersion;
+ try{
+  const next=await rest('orders','select=*&is_test=eq.true&order=created_at.desc&limit=100');
+  if(!active||version!==sessionVersion||!Array.isArray(next))return;
+  const changed=JSON.stringify(next)!==JSON.stringify(orders);
+  acceptOrders(next);if(changed)renderOrders();else renderMetrics();
+ }catch(e){if(active)$('orderAlert').textContent='Não foi possível atualizar os pedidos. Aguardando nova tentativa.';}
+ finally{orderPolling=false;}
+}
+setInterval(pollOrders,10000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pollOrders();});
 function fillSettings(){
  if(!settings)return;const f=$('settingsForm').elements;
  f.business_name.value=settings.business_name||'';f.whatsapp.value=settings.whatsapp||'';
