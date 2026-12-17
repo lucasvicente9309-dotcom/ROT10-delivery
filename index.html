@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101010">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./rot10-192.png">
+<link rel="apple-touch-icon" href="./rot10-192.png">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://oqslvlegejguvztifqir.supabase.co; img-src https: data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://oqslvlegejguvztifqir.supabase.co; img-src https: data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="ROT10 Delivery — cardápio digital demonstrativo.">
 <title>ROT10 Delivery</title>
 <style>
@@ -104,6 +107,7 @@ input[type=radio]{accent-color:var(--gold)}
 </header>
 <main class="wrap">
  <div id="demoNotice" class="notice"><strong>Versão de demonstração.</strong> Cardápio integrado ao painel. Envie apenas pedidos fictícios para testar; não recebe pedidos reais.</div>
+ <div id="installArea" hidden class="notice"><strong>ROT10 no seu celular</strong><p style="margin:5px 0 10px">Abra o cardápio pela tela inicial.</p><button type="button" id="installApp" class="primary">Instalar aplicativo</button><p id="installStatus" class="muted" style="margin:8px 0 0"></p></div>
  <section class="hero"><div><h1>Deu fome?<br><span>Vai de ROT10.</span></h1><p>Escolha seu lanche, monte seu pedido e decida entre entrega ou retirada.</p></div><div class="hero-icon" aria-hidden="true">10</div></section>
  <div class="location"><strong>Balneário Camboriú – SC</strong><span>•</span><span>Entrega e retirada</span></div>
  <section class="track" id="tracking">
@@ -457,6 +461,25 @@ $('trackSent').onclick=()=>{dialog.close();$('trackingBody').hidden=false;$('tog
 try{const last=localStorage.getItem(TRACK_STORAGE)||'';if(validId(last)){rememberTracking(last);queryTrack();}}catch{}
 setInterval(()=>{if(document.visibilityState==='visible')queryTrack();},10000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')queryTrack();});
+// PWA: instalação no navegador e navegação com aviso offline.
+let installPrompt=null;
+const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(!standalone)$('installArea').hidden=false;
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();installPrompt=event;$('installArea').hidden=false;$('installStatus').textContent='';
+});
+$('installApp').onclick=async()=>{
+ if(installPrompt){
+  const prompt=installPrompt;installPrompt=null;
+  try{await prompt.prompt();const choice=await prompt.userChoice;
+   $('installStatus').textContent=choice.outcome==='accepted'?'Solicitação de instalação aceita.':'Instalação cancelada. Você pode usar o menu do navegador.';
+  }catch{$('installStatus').textContent='Abra o menu do Chrome e escolha Instalar aplicativo ou Adicionar à tela inicial.';}
+ }else $('installStatus').textContent='Abra o link pelo Chrome e use o menu ⋮: Instalar aplicativo ou Adicionar à tela inicial.';
+};
+window.addEventListener('appinstalled',()=>{$('installArea').hidden=true;installPrompt=null;});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ navigator.serviceWorker.register('./sw.js').catch(()=>{$('installStatus').textContent='Instalação ainda indisponível. Atualize após a publicação dos arquivos.';});
+}
 $('refreshMenu').onclick=loadMenu;
 window.addEventListener('focus',()=>{if(!dialog.open)loadMenu();});
 renderCategories();renderProducts();renderMode();loadMenu();
