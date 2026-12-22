@@ -392,7 +392,21 @@ let promo = $('freeDeliveryBanner');
 
 
  const pickup=mode()==='pickup';
- $('testAddress').textContent=pickup?'Retirada simulada no estabelecimento.':'Endereço fictício em Balneário Camboriú.';
+ $('customerFields').hidden = false;
+$('customerFields').disabled = true;
+
+$('deliveryFields').hidden = pickup;
+$('deliveryFields').disabled = pickup;
+
+form.elements.customerName.value = 'Cliente Teste ROT10';
+form.elements.customerPhone.value = 'Telefone fictício';
+form.elements.district.value = 'Bairro fictício';
+form.elements.street.value = 'Endereço fictício';
+form.elements.houseNumber.value = '0';
+
+$('testAddress').closest('.notice').hidden = true;
+
+$('testAddress').textContent=pickup?'Retirada simulada no estabelecimento.':'Endereço fictício em Balneário Camboriú.';
  $('fulfillmentInfo').textContent=pickup?(CONFIG.pickupAddress||'Bairro da Barra — endereço exato a confirmar.'):'Entrega somente em '+CONFIG.city+'. Taxa '+(fee()===null?'a combinar.':fmt(fee())+'.');
  renderCart();
 }
