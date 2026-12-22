@@ -320,7 +320,20 @@ function renderCart(){
  $('openCart').disabled=!menuReady||menuLoading;
  $('topCart').disabled=!menuReady||menuLoading;
 }
-function renderMode(){
+function renderMode(){ let promo = $('freeDeliveryBanner');
+ if (!promo) {
+   promo = element('div', 'notice');
+   promo.id = 'freeDeliveryBanner';
+   promo.style.cssText = 'text-align:center;background:#161e17;border:1px solid #eac26f;border-radius:14px;padding:14px;';
+   const title = element('strong', '', '🛵 ENTREGA GRÁTIS!');
+   title.style.cssText = 'color:#76dc91;font-size:22px;';
+   promo.append(title, document.createElement('br'),
+     element('span', '', 'Especial de inauguração - Balneário Camboriú'));
+   document.querySelector('.hero').after(promo);
+ }
+ promo.hidden = !(menuReady && !menuLoading && CONFIG.deliveryFeeCents === 0);
+
+
  const pickup=mode()==='pickup';
  $('testAddress').textContent=pickup?'Retirada simulada no estabelecimento.':'Endereço fictício em Balneário Camboriú.';
  $('fulfillmentInfo').textContent=pickup?(CONFIG.pickupAddress||'Bairro da Barra — endereço exato a confirmar.'):'Entrega somente em '+CONFIG.city+'. Taxa '+(fee()===null?'a combinar.':fmt(fee())+'.');
