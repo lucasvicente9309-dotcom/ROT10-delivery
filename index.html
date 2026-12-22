@@ -501,7 +501,7 @@ $('toggleTrack').onclick=()=>{
  const open=$('trackingBody').hidden;$('trackingBody').hidden=!open;$('toggleTrack').textContent=open?'Ocultar':'Consultar';if(open)queryTrack();
 };
 $('trackSent').onclick=()=>{dialog.close();$('trackingBody').hidden=false;$('toggleTrack').textContent='Ocultar';queryTrack();$('tracking').scrollIntoView({behavior:'smooth',block:'start'});};
-try{const last=localStorage.getItem(TRACK_STORAGE)||'';if(validId(last)){rememberTracking(last);queryTrack();}}catch{}
+try{const last=localStorage.getItem(TRACK_STORAGE);if(validId(last)){rememberTracking(last);$('trackingBody').hidden=true;$('toggleTrack').textContent='Consultar';}}catch{}
 setInterval(()=>{if(document.visibilityState==='visible')queryTrack();},10000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')queryTrack();});
 // PWA: instalação no navegador e navegação com aviso offline.
