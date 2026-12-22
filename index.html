@@ -190,8 +190,20 @@ input[type=radio]{accent-color:var(--gold)}
    <p class="muted" id="fulfillmentInfo"></p>
    <p class="muted" id="testHint">O pedido de teste usará um nome e endereço fictícios fixos. Não informe dados pessoais.</p>
    <div class="notice" style="margin-top:12px"><strong>Cliente Teste ROT10</strong><br><span id="testAddress">Endereço fictício em Balneário Camboriú.</span></div>
-   <label class="field">Pagamento<select name="payment" required><option value="">Selecione</option><option>Pix</option><option>Cartão na entrega ou retirada</option><option>Dinheiro</option></select></label>
-   
+   <label class="field">Forma de pagamento
+  <select name="payment" required>
+    <option value="">Selecione</option>
+    <option>Pix</option>
+    <option>Cartão de crédito</option>
+    <option>Cartão de débito</option>
+    <option>Dinheiro</option>
+  </select>
+</label>
+
+<label class="field" id="changeField" hidden>
+  Precisa de troco para quanto?
+  <input type="number" name="changeFor" min="0" step="0.01" placeholder="Ex.: 50,00" disabled>
+</label>
    <button type="submit" class="primary full" id="prepareOrder">Simular pedido</button>
   </form>
   <section id="preview" hidden>
