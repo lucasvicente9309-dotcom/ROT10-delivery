@@ -190,7 +190,47 @@ input[type=radio]{accent-color:var(--gold)}
    <p class="muted" id="fulfillmentInfo"></p>
    <p class="muted" id="testHint">O pedido de teste usará um nome e endereço fictícios fixos. Não informe dados pessoais.</p>
    <div class="notice" style="margin-top:12px"><strong>Cliente Teste ROT10</strong><br><span id="testAddress">Endereço fictício em Balneário Camboriú.</span></div>
-   <label class="field">Forma de pagamento
+   <fieldset id="customerFields" hidden disabled style="border:0;padding:0;margin:0">
+
+  <div class="form-title">Dados do cliente</div>
+
+  <label class="field">Nome completo
+    <input name="customerName" maxlength="100" placeholder="Seu nome completo" required>
+  </label>
+
+  <label class="field">Telefone / WhatsApp
+    <input type="tel" name="customerPhone" maxlength="20" placeholder="(47) 99999-9999" required>
+  </label>
+
+  <fieldset id="deliveryFields" style="border:0;padding:0;margin:0">
+
+    <div class="form-title">Endereço de entrega</div>
+
+    <label class="field">Bairro
+      <input name="district" maxlength="80" required>
+    </label>
+
+    <label class="field">Rua
+      <input name="street" maxlength="120" required>
+    </label>
+
+    <label class="field">Número
+      <input name="houseNumber" maxlength="15" required>
+    </label>
+
+    <label class="field">Complemento / referência
+      <input name="extra" maxlength="150">
+    </label>
+
+  </fieldset>
+
+  <label class="field">Observações do pedido
+    <textarea name="customerNotes" maxlength="300" placeholder="Ex.: sem milho, sem mostarda..."></textarea>
+  </label>
+
+</fieldset>
+
+<label class="field">Forma de pagamento
   <select name="payment" required>
     <option value="">Selecione</option>
     <option>Pix</option>
