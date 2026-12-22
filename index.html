@@ -332,7 +332,12 @@ function renderCart(){
  $('openCart').disabled=!menuReady||menuLoading;
  $('topCart').disabled=!menuReady||menuLoading;
 }
-function renderMode(){ let promo = $('freeDeliveryBanner');
+function renderMode(){  const cashPayment = form.elements.payment.value === 'Dinheiro';
+ $('changeField').hidden = !cashPayment;
+ form.elements.changeFor.disabled = !cashPayment || sending;
+ if (!cashPayment) form.elements.changeFor.value = '';
+
+let promo = $('freeDeliveryBanner');
  if (!promo) {
    promo = element('div', 'notice');
    promo.id = 'freeDeliveryBanner';
