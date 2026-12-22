@@ -408,7 +408,12 @@ $('sendOrder').onclick=async()=>{
  $('sendOrder').disabled=true;$('prepareOrder').disabled=true;$('closeCart').disabled=true;
  for(const input of form.querySelectorAll('input,select,textarea'))input.disabled=true;
  renderCart();$('status').textContent='Registrando pedido fictício...';
- const payments={'Pix':'Pix','Dinheiro':'Dinheiro','Cartão na entrega ou retirada':'Cartao'};
+ const payments = {
+  'Pix': 'Pix',
+  'Dinheiro': 'Dinheiro',
+  'Cartão de crédito': 'Cartao',
+  'Cartão de débito': 'Cartao'
+};
  const body={p_items:preparedOrder.items.map(i=>({id:i.id,quantity:i.quantity})),p_fulfillment:preparedOrder.fulfillment,p_payment:payments[preparedOrder.payment],p_request:sentId};
  let success=false;
  try{
