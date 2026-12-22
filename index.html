@@ -386,6 +386,20 @@ form.addEventListener('submit',e=>{
  e.preventDefault();if(!menuReady||menuLoading||sending||!count())return;
  if(lines().length>10||lines().some(l=>l.quantity>9)){$('status').textContent='Limite de teste: 10 tipos de produto e 9 unidades por tipo.';return;}
  const o=buildOrder();
+  if (o.payment === 'Dinheiro') {
+  const value = form.elements.changeFor.value;
+  if (value !== '') {
+    const cents = Math.round(Number(value) * 100);
+    const minimum = o.totalCents ?? o.subtotalCents;
+    if (!Number.isSafeInteger(cents) || cents < minimum) {
+      $('status').textContent = 'Informe um valor de troco igual ou superior ao total.';
+      return;
+    }
+    o.notes = 'Troco para ' + fmt(cents);
+  } else {
+    o.notes = 'Troco não solicitado';
+  }
+  }
  if(!o.payment){$('status').textContent='Selecione a forma de pagamento.';return;}
  preparedOrder=o;
  if(!requestId)requestId=crypto.randomUUID();
