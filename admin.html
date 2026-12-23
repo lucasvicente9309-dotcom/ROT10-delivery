@@ -351,29 +351,24 @@ function playAlert(){
   if(!soundEnabled || !sound || sound.state !== 'running') return;
   try {
     const now = sound.currentTime;
-    const notes = [
-      [0, 880],
-      [0.45, 1100],
-      [0.90, 1320]
-    ];
 
-    for(const [delay, hz] of notes){
+    for(let i = 0; i < 12; i++){
       const osc = sound.createOscillator();
       const gain = sound.createGain();
-      const start = now + delay;
+      const start = now + i * 0.4;
 
-      osc.type = 'triangle';
-      osc.frequency.value = hz;
+      osc.type = 'square';
+      osc.frequency.value = i % 2 === 0 ? 1500 : 2200;
 
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(0.8, start + 0.03);
-      gain.gain.setValueAtTime(0.8, start + 0.28);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.40);
+      gain.gain.linearRampToValueAtTime(1.0, start + 0.01);
+      gain.gain.setValueAtTime(1.0, start + 0.28);
+      gain.gain.linearRampToValueAtTime(0.001, start + 0.35);
 
       osc.connect(gain);
       gain.connect(sound.destination);
       osc.start(start);
-      osc.stop(start + 0.42);
+      osc.stop(start + 0.36);
     }
   } catch(e){}
 }
