@@ -154,6 +154,10 @@ input[type=checkbox]{accent-color:var(--gold);width:19px;height:19px}
         <small>Cartão</small>
         <b id="financeCard">R$ 0,00</b>
       </div>
+      <div class="metric">
+  <small>Não informado</small>
+  <b id="financeUnknown">R$ 0,00</b>
+      </div>
     </div>
 
     <h2 style="margin-top:20px">Histórico de vendas</h2>
@@ -322,7 +326,24 @@ function renderFinance(periodo){
   $('financePix').textContent=money(pix);
   $('financeCash').textContent=money(dinheiro);
   $('financeCard').textContent=money(cartao);
+$('financeUnknown').textContent=money(faturamento-pix-dinheiro-cartao);
+  const historico=$('financeHistory');
+historico.replaceChildren();
 
+if(!vendas.length){
+  historico.append(el('p','Nenhuma venda neste período.','muted'));
+}
+
+for(const o of vendas){
+  const item=el('div',undefined,'item');
+  item.append(
+    el('h3',money(total(o)),'gold'),
+    el('p',new Date(o.created_at).toLocaleString('pt-BR'),'muted'),
+    el('p','Pagamento: '+(o.payment_detail||'Não informado')),
+    el('p',o.fulfillment==='pickup'?'Retirada':'Entrega')
+  );
+  historico.append(item);
+}
   for(const [id,p] of [
     ['financeToday','today'],
     ['financeWeek','week'],
