@@ -256,8 +256,55 @@ $('productForm').addEventListener('submit',async e=>{
 });
 function renderOrders(){
  const list=$('orderList');list.replaceChildren();
- if(!orders.length)list.append(el('div','Nenhum pedido fictício no banco ainda.','empty'));
- for(const o of orders){
+ const filtros = [
+  ['all', 'Todos'],
+  ['received', 'Novos'],
+  ['preparing', 'Preparando'],
+  ['ready', 'Prontos'],
+  ['finished', 'Finalizados'],
+  ['other', 'Outros']
+];
+
+const grupo = o => {
+  if(o.status === 'delivered' || o.status === 'cancelled') return 'finished';
+  if(['received','preparing','ready'].includes(o.status)) return o.status;
+  return 'other';
+};
+
+const selecionado = renderOrders.filtro || 'all';
+
+const barra = document.createElement('div');
+barra.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px;';
+
+for(const [valor, nome] of filtros){
+  const botao = document.createElement('button');
+  const quantidade = orders.filter(o => valor === 'all' || grupo(o) === valor).length;
+
+  botao.textContent = nome + ' (' + quantidade + ')';
+  botao.type = 'button';
+  botao.style.cssText = 'padding:10px 14px;border:1px solid #ebc36b;border-radius:12px;font-weight:bold;';
+  botao.style.background = selecionado === valor ? '#ebc36b' : '#242424';
+  botao.style.color = selecionado === valor ? '#111' : '#ebc36b';
+
+  botao.onclick = () => {
+    renderOrders.filtro = valor;
+    renderOrders();
+  };
+
+  barra.appendChild(botao);
+}
+
+list.appendChild(barra);
+
+const visiveis = orders.filter(o =>
+  selecionado === 'all' || grupo(o) === selecionado
+);
+
+if(!visiveis.length){
+  list.append(el('div','Nenhum pedido nesta categoria.','empty'));
+}
+
+for(const o of visiveis){
   const article=el('article',undefined,'item'),top=el('div',undefined,'item-top'),info=el('div',undefined,'item-info');
   info.append(el('h3',o.customer_name),el('p',new Date(o.created_at).toLocaleString('pt-BR'),'muted'));
   top.append(info,el('span',states[o.status]||o.status,'tag'));article.append(top);
