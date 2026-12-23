@@ -80,7 +80,12 @@ input[type=checkbox]{accent-color:var(--gold);width:19px;height:19px}
 <div class="metric"><small class="muted">Pedidos de teste</small><b id="metricOrders">—</b></div>
 <div class="metric"><small class="muted">Total entregue (teste)</small><b id="metricRevenue">—</b></div>
 </div>
-<nav class="tabs" aria-label="Seções do painel"><button class="tab active" data-tab="products" type="button">Cardápio</button><button class="tab" data-tab="orders" type="button">Pedidos</button><button class="tab" data-tab="settings" type="button">Configurações</button></nav>
+<nav class="tabs" aria-label="Seções do painel">
+<button class="tab active" data-tab="products" type="button">Cardápio</button>
+<button class="tab" data-tab="orders" type="button">Pedidos</button>
+<button class="tab" data-tab="finance" type="button">Financeiro</button>
+<button class="tab" data-tab="settings" type="button">Configurações</button>
+</nav>
 <p id="appStatus" class="status" role="status" aria-live="polite"></p>
 <section id="productsPanel">
 <div class="section-head"><h2>Produtos cadastrados</h2><button class="btn" id="newProduct">+ Novo produto</button></div>
@@ -103,6 +108,57 @@ input[type=checkbox]{accent-color:var(--gold);width:19px;height:19px}
 <p id="orderAlert" class="status" role="status" aria-live="polite">Monitorando pedidos a cada 10 segundos.</p>
 <p class="muted">Pedidos fictícios enviados pelo cardápio aparecem aqui. Atualização automática enquanto o painel estiver aberto.</p>
 <div id="orderList" class="stack" style="margin-top:14px"></div>
+</section>
+<section id="financePanel" hidden>
+  <div class="panel">
+    <h2>Financeiro ROT10</h2>
+    <p class="muted">Relatório de vendas finalizadas (teste)</p>
+
+    <div class="tabs" style="margin:16px 0">
+      <button class="alt" id="financeToday" type="button">Hoje</button>
+      <button class="alt" id="financeWeek" type="button">Semana</button>
+      <button class="alt" id="financeMonth" type="button">Mês</button>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <small>Faturamento</small>
+        <b id="financeRevenue">R$ 0,00</b>
+      </div>
+      <div class="metric">
+        <small>Vendas</small>
+        <b id="financeSales">0</b>
+      </div>
+      <div class="metric">
+        <small>Ticket médio</small>
+        <b id="financeAverage">R$ 0,00</b>
+      </div>
+      <div class="metric">
+        <small>Taxas de entrega</small>
+        <b id="financeDelivery">R$ 0,00</b>
+      </div>
+    </div>
+
+    <h2 style="margin-top:20px">Formas de pagamento</h2>
+
+    <div class="metrics" style="margin-top:12px">
+      <div class="metric">
+        <small>Pix</small>
+        <b id="financePix">R$ 0,00</b>
+      </div>
+      <div class="metric">
+        <small>Dinheiro</small>
+        <b id="financeCash">R$ 0,00</b>
+      </div>
+      <div class="metric">
+        <small>Cartão</small>
+        <b id="financeCard">R$ 0,00</b>
+      </div>
+    </div>
+
+    <h2 style="margin-top:20px">Histórico de vendas</h2>
+    <div id="financeHistory" class="stack" style="margin-top:12px"></div>
+  </div>
 </section>
 <section id="settingsPanel" hidden>
 <div class="panel">
@@ -184,7 +240,7 @@ $('logout').onclick=async()=>{
  try{await request('/auth/v1/logout?scope=local',{method:'POST'});}catch{}finally{resetSession('Você saiu do painel.');$('logout').disabled=false;}
 };
 function showTab(tab){
- for(const t of ['products','orders','settings'])$(t+'Panel').hidden=t!==tab;
+ for(const t of ['products','orders','finance','settings'])$(t+'Panel').hidden=t!==tab;
  for(const b of document.querySelectorAll('[data-tab]')){
   b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));
  }
@@ -208,11 +264,78 @@ async function refresh(){
 }
 $('refresh').onclick=refresh;
 function renderMetrics(){
- $('metricProducts').textContent=products.length;
- $('metricOrders').textContent=orders.length;
- const revenue=orders.filter(o=>o.status==='delivered').reduce((sum,o)=>sum+Number(o.subtotal_cents||0)+Number(o.delivery_fee_cents||0),0);
- $('metricRevenue').textContent=money(revenue);
+  $('metricProducts').textContent=products.length;
+  $('metricOrders').textContent=orders.length;
+
+  const revenue=orders.filter(o=>o.status==='delivered')
+    .reduce((sum,o)=>sum+Number(o.subtotal_cents||0)+Number(o.delivery_fee_cents||0),0);
+
+  $('metricRevenue').textContent=money(revenue);
+
+  renderFinance();
 }
+
+function renderFinance(periodo){
+  periodo=periodo||renderFinance.periodo||'today';
+  renderFinance.periodo=periodo;
+
+  const agora=new Date();
+  const inicio=new Date(agora);
+  inicio.setHours(0,0,0,0);
+
+  if(periodo==='week'){
+    inicio.setDate(inicio.getDate()-((inicio.getDay()+6)%7));
+  }
+
+  if(periodo==='month'){
+    inicio.setDate(1);
+  }
+
+  const vendas=orders.filter(o=>{
+    const data=new Date(o.created_at);
+    return o.status==='delivered' &&
+      data>=inicio && data<=agora;
+  });
+
+  const taxa=o=>o.fulfillment==='pickup'
+    ? 0 : Number(o.delivery_fee_cents||0);
+
+  const total=o=>Number(o.subtotal_cents||0)+taxa(o);
+
+  const faturamento=vendas.reduce((s,o)=>s+total(o),0);
+  const entrega=vendas.reduce((s,o)=>s+taxa(o),0);
+
+  const pix=vendas.filter(o=>o.payment_detail==='Pix')
+    .reduce((s,o)=>s+total(o),0);
+
+  const dinheiro=vendas.filter(o=>o.payment_detail==='Dinheiro')
+    .reduce((s,o)=>s+total(o),0);
+
+  const cartao=vendas.filter(o=>
+    ['Cartao','CartaoCredito','CartaoDebito'].includes(o.payment_detail))
+    .reduce((s,o)=>s+total(o),0);
+
+  $('financeRevenue').textContent=money(faturamento);
+  $('financeSales').textContent=vendas.length;
+  $('financeAverage').textContent=money(vendas.length?faturamento/vendas.length:0);
+  $('financeDelivery').textContent=money(entrega);
+  $('financePix').textContent=money(pix);
+  $('financeCash').textContent=money(dinheiro);
+  $('financeCard').textContent=money(cartao);
+
+  for(const [id,p] of [
+    ['financeToday','today'],
+    ['financeWeek','week'],
+    ['financeMonth','month']
+  ]){
+    $(id).style.background=periodo===p?'#ebc36b':'#222';
+    $(id).style.color=periodo===p?'#111':'#ebc36b';
+  }
+}
+
+$('financeToday').onclick=()=>renderFinance('today');
+$('financeWeek').onclick=()=>renderFinance('week');
+$('financeMonth').onclick=()=>renderFinance('month');
 function renderProducts(){
  const list=$('productList');list.replaceChildren();
  if(!products.length)list.append(el('div','Nenhum produto cadastrado. Toque em Novo produto para começar.','empty'));
