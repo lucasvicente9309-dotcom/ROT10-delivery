@@ -250,12 +250,36 @@ function showTab(tab){
  }
 }
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>showTab(b.dataset.tab);
-async function refresh(){
+async function loadAllOrders(){
+  const todos=[];
+  const limite=100;
+  let offset=0;
+
+  while(true){
+    const lote=await rest(
+      'orders',
+      'select=*&is_test=eq.true&order=created_at.desc,id.desc&limit='+limite+'&offset='+offset
+    );
+
+    if(!Array.isArray(lote)){
+      throw new Error('Erro ao carregar pedidos.');
+    }
+
+    todos.push(...lote);
+
+    if(lote.length<limite)break;
+
+    offset+=lote.length;
+  }
+
+  return todos;
+}
+  async function refresh(){
  if(!active||loading||orderPolling)return;loading=true;$('refresh').disabled=true;status('Atualizando informações...');
  try{
   const result=await Promise.all([
    rest('products','select=*&order=created_at.desc&limit=500'),
-   rest('orders','select=*&is_test=eq.true&order=created_at.desc&limit=100'),
+loadAllOrders(),
    rest('store_settings','select=*&id=eq.1')
   ]);
   if(!active)return;
@@ -610,7 +634,7 @@ async function pollOrders(){
  if(!active||loading||orderPolling||orderSaving||document.visibilityState!=='visible')return;
  orderPolling=true;const version=sessionVersion;
  try{
-  const next=await rest('orders','select=*&is_test=eq.true&order=created_at.desc&limit=100');
+  const next=await loadAllOrders();
   if(!active||version!==sessionVersion||!Array.isArray(next))return;
   const changed=JSON.stringify(next)!==JSON.stringify(orders);
   acceptOrders(next);if(changed)renderOrders();else renderMetrics();
