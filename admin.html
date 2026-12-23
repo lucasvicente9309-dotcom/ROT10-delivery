@@ -266,7 +266,60 @@ function renderOrders(){
   if(Array.isArray(o.items)){
    article.append(el('div',o.items.map(i=>i.quantity+'× '+(i.name||'Produto')).join('\n'),'order-lines'));
   }
-  
+  const orderMoney = cents =>
+  new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  }).format(cents / 100);
+
+const paymentNames = {
+  Pix: 'Pix',
+  Dinheiro: 'Dinheiro',
+  Cartao: 'Cartão',
+  CartaoCredito: 'Cartão de crédito',
+  CartaoDebito: 'Cartão de débito'
+};
+
+const deliveryFee = o.fulfillment === 'pickup'
+  ? 0 : o.delivery_fee_cents;
+
+const total = Number.isSafeInteger(deliveryFee)
+  ? o.subtotal_cents + deliveryFee : null;
+
+if (o.customer_phone) {
+  article.append(el('p', 'Telefone: ' + o.customer_phone, 'muted'));
+}
+
+article.append(
+  el('p', 'Subtotal: ' + orderMoney(o.subtotal_cents)),
+  el('p', 'Entrega: ' + (o.fulfillment === 'pickup'
+    ? 'Retirada no local'
+    : deliveryFee === 0 ? 'Grátis'
+    : total === null ? 'A combinar'
+    : orderMoney(deliveryFee)), 'muted'),
+  el('p', total === null
+    ? 'Total sem entrega: ' + orderMoney(o.subtotal_cents)
+    : 'Total: ' + orderMoney(total)),
+  el('p', 'Pagamento: ' +
+    (paymentNames[o.payment_detail || o.payment_method]
+    || o.payment_method), 'muted')
+);
+
+if (Number.isSafeInteger(o.change_for_cents)) {
+  article.append(
+    el('p', 'Troco para: ' + orderMoney(o.change_for_cents), 'muted')
+  );
+  if (total !== null && o.change_for_cents >= total) {
+    article.append(
+      el('p', 'Troco a devolver: ' +
+        orderMoney(o.change_for_cents - total), 'muted')
+    );
+  }
+}
+
+if (o.notes && (!o.is_test || !o.payment_detail)) {
+  article.append(el('p', 'Observações: ' + o.notes, 'muted'));
+         }
   const actions=el('div',undefined,'order-actions'),label=el('label','Status','field'),select=el('select');
   for(const [value,title] of Object.entries(states)){const opt=el('option',title);opt.value=value;select.append(opt);}
   select.value=orderDrafts.get(o.id)||o.status;select.onchange=()=>orderDrafts.set(o.id,select.value);label.append(select);const save=el('button','Salvar status','alt');save.type='button';
