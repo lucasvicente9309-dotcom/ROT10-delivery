@@ -266,8 +266,7 @@ function renderOrders(){
   if(Array.isArray(o.items)){
    article.append(el('div',o.items.map(i=>i.quantity+'× '+(i.name||'Produto')).join('\n'),'order-lines'));
   }
-  article.append(el('p','Subtotal: '+money(o.subtotal_cents),'gold'),el('p','Pagamento: '+o.payment_method,'muted'));
-  if(o.notes)article.append(el('p','Observações: '+o.notes,'muted'));
+  
   const actions=el('div',undefined,'order-actions'),label=el('label','Status','field'),select=el('select');
   for(const [value,title] of Object.entries(states)){const opt=el('option',title);opt.value=value;select.append(opt);}
   select.value=orderDrafts.get(o.id)||o.status;select.onchange=()=>orderDrafts.set(o.id,select.value);label.append(select);const save=el('button','Salvar status','alt');save.type='button';
