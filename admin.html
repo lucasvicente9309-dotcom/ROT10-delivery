@@ -348,16 +348,36 @@ function acceptOrders(next){
  for(const id of orderDrafts.keys())if(!ids.has(id))orderDrafts.delete(id);
 }
 function playAlert(){
- if(!soundEnabled||!sound||sound.state!=='running')return;
- try{
-  const now=sound.currentTime;
-  for(const [delay,hz] of [[0,660],[.22,880]]){
-   const osc=sound.createOscillator(),gain=sound.createGain();osc.type='sine';osc.frequency.value=hz;
-   gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(.12,now+delay+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+.2);
-   osc.connect(gain);gain.connect(sound.destination);osc.start(now+delay);osc.stop(now+delay+.22);
-  }
- }catch{}
+  if(!soundEnabled || !sound || sound.state !== 'running') return;
+  try {
+    const now = sound.currentTime;
+    const notes = [
+      [0, 880],
+      [0.45, 1100],
+      [0.90, 1320]
+    ];
+
+    for(const [delay, hz] of notes){
+      const osc = sound.createOscillator();
+      const gain = sound.createGain();
+      const start = now + delay;
+
+      osc.type = 'triangle';
+      osc.frequency.value = hz;
+
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(0.8, start + 0.03);
+      gain.gain.setValueAtTime(0.8, start + 0.28);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.40);
+
+      osc.connect(gain);
+      gain.connect(sound.destination);
+      osc.start(start);
+      osc.stop(start + 0.42);
+    }
+  } catch(e){}
 }
+ 
 $('soundBtn').onclick=async()=>{
  if(soundEnabled){soundEnabled=false;$('soundBtn').textContent='Ativar som';return;}
  try{
