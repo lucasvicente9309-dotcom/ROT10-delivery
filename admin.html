@@ -341,7 +341,42 @@ function acceptOrders(next){
   const fresh=next.filter(o=>!knownOrders.has(o.id));
   if(fresh.length){
    $('orderAlert').textContent=fresh.length===1?'Novo pedido de teste recebido!':fresh.length+' novos pedidos de teste recebidos!';
-   playAlert();
+  let aviso = document.getElementById('rot10NovoPedido');
+
+if(!aviso){
+  aviso = document.createElement('div');
+  aviso.id = 'rot10NovoPedido';
+  aviso.style.cssText = 'position:fixed;top:20px;left:5%;width:90%;z-index:9999;background:#211b10;border:3px solid #ebc36b;border-radius:16px;padding:24px;text-align:center;color:#fff;box-shadow:0 0 25px #ebc36b;';
+
+  aviso.innerHTML = `
+    <h1 style="color:#ebc36b;font-size:28px">
+      NOVO PEDIDO!
+    </h1>
+    <p>Confira os novos pedidos recebidos.</p>
+    <button id="rot10Confirmar"
+      style="background:#ebc36b;color:#111;border:0;border-radius:10px;padding:16px;width:100%;margin-top:20px;font-weight:bold;">
+      CONFIRMAR RECEBIMENTO
+    </button>
+  `;
+
+  document.body.appendChild(aviso);
+
+  playAlert();
+
+  const repetir = setInterval(()=>{
+    if(!active || !aviso.isConnected){
+      clearInterval(repetir);
+      aviso.remove();
+      return;
+    }
+    playAlert();
+  },5000);
+
+  document.getElementById('rot10Confirmar').onclick = ()=>{
+    clearInterval(repetir);
+    aviso.remove();
+  };
+}
   }
  }
  knownOrders=ids;orders=next;
