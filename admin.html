@@ -1,668 +1,135 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://oqslvlegejguvztifqir.supabase.co; img-src https: data:; base-uri 'none'; form-action 'none'">
-<title>ROT10 Delivery | Painel administrativo</title>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101010"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://oqslvlegejguvztifqir.supabase.co; img-src 'self' https: data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><link rel="icon" type="image/png" href="./rot10-192.png"><title>ROT10 Delivery | Painel administrativo</title>
 <style>
-:root{color-scheme:dark;--bg:#101010;--card:#191919;--line:#37342c;--gold:#eac26f;--fg:#f7f4eb;--muted:#bab6ad;--green:#a8daaf;--red:#ffb4aa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;min-height:44px}
-button:disabled{opacity:.5;cursor:wait}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-[hidden]{display:none!important}
-.shell{max-width:1040px;margin:auto;padding:0 20px}
-header{background:#171717;border-bottom:1px solid var(--line)}
-.header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:78px}
-.logo{display:flex;gap:11px;align-items:center}
-.mark{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#332918,#131313);border:1px solid var(--gold);color:var(--gold);font-weight:950;font-size:23px;letter-spacing:-2px}
-.logo b{font-size:21px;line-height:1;letter-spacing:-.7px}.logo b span{color:var(--gold)}
-.logo small{display:block;color:var(--muted);letter-spacing:1.5px;font-size:10px;text-transform:uppercase}
-h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.1;letter-spacing:-1.2px}h2{font-size:22px;letter-spacing:-.6px}h3{font-size:17px}
-.muted{color:var(--muted);font-size:13px}.gold{color:var(--gold)}.error{color:var(--red)}
-.notice{margin:18px 0;border:1px solid #65502e;border-radius:12px;background:#241e15;color:#f1d69e;padding:12px 14px;font-size:13px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
-.login{max-width:440px;margin:42px auto 25px;padding:28px}
-.login p{margin:8px 0 18px}
-label.field{display:block;color:var(--muted);font-size:13px;font-weight:650;margin:13px 0}
-input:not([type=checkbox]),textarea,select{display:block;width:100%;background:#242424;border:1px solid #47433c;color:var(--fg);border-radius:10px;padding:12px;margin-top:5px;min-width:0}
-input[type=checkbox]{accent-color:var(--gold);width:19px;height:19px}
-.check{display:flex;gap:10px;align-items:center;margin:12px 0}
-.btn{border:0;background:var(--gold);color:#211a0e;font-weight:800;padding:11px 16px;border-radius:10px}
-.alt{border:1px solid #655435;background:#252118;color:var(--gold);border-radius:10px;padding:10px 13px;font-weight:750}
-.full{width:100%;margin-top:10px}.btn:hover{background:#f8d88e}
-.status{min-height:22px;color:var(--gold);font-size:13px;margin-top:12px;overflow-wrap:anywhere}
-.hero{margin:23px 0 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.hero p{margin-top:6px}
-.tabs{display:flex;gap:8px;overflow:auto;padding:2px 2px 8px}
-.tab{white-space:nowrap;border:1px solid var(--line);background:#232323;color:var(--muted);border-radius:100px;font-size:13px;font-weight:750;padding:9px 16px}
-.tab.active{background:var(--gold);color:#16120b;border-color:var(--gold)}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
-.metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
-.metric b{display:block;color:var(--gold);font-size:clamp(19px,4vw,32px);letter-spacing:-.8px;overflow-wrap:anywhere}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.stack{display:grid;gap:10px}
-.item{border:1px solid var(--line);background:#1d1d1d;border-radius:14px;padding:14px;overflow-wrap:anywhere}
-.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.item-info{flex:1;min-width:0}.item p{margin:5px 0}
-.tag{font-size:12px;font-weight:750;border-radius:20px;padding:5px 9px;background:#313028;color:var(--gold);display:inline-block;white-space:nowrap}
-.tag.green{background:#1c3122;color:var(--green)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols label{margin:6px 0}
-.empty{padding:22px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
-.order-lines{white-space:pre-wrap;margin:12px 0;padding:10px;background:#161616;border-radius:10px}
-.order-actions{display:flex;align-items:end;gap:9px}.order-actions label{flex:1;margin:0}
-@media(max-width:540px){.shell{padding:0 14px}.header{min-height:70px}.panel{padding:15px}.login{padding:22px;margin-top:28px}.hero{align-items:flex-start}h1{font-size:27px}.metrics{gap:7px}.metric{padding:10px}.metric small{font-size:11px}.cols{grid-template-columns:1fr}.section-head h2{font-size:19px}.order-actions{flex-wrap:wrap}.order-actions .alt{width:100%}}
-</style>
-</head>
-<body>
-<header><div class="shell header"><div class="logo"><span class="mark">10</span><div><b>ROT<span>10</span></b><small>PAINEL ADMINISTRATIVO</small></div></div><button class="alt" id="logout" hidden>Sair</button></div></header>
+:root{color-scheme:dark;--bg:#101010;--card:#191919;--line:#37342c;--gold:#eac26f;--fg:#f7f4eb;--muted:#bab6ad;--green:#a8daaf;--red:#ffb4aa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:44px}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}.shell{max-width:1060px;margin:auto;padding:0 20px}header{background:#171717;border-bottom:1px solid var(--line)}.header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:78px}.logo{display:flex;gap:11px;align-items:center}.mark{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:#101010 url('./rot10-192.png') center/contain no-repeat;color:transparent}.logo b{font-size:21px;line-height:1;letter-spacing:-.7px}.logo b span,.gold{color:var(--gold)}.logo small{display:block;color:var(--muted);letter-spacing:1.5px;font-size:10px;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.1;letter-spacing:-1.2px}h2{font-size:22px;letter-spacing:-.6px}h3{font-size:17px}.muted{color:var(--muted);font-size:13px}.error{color:var(--red)}.notice{margin:18px 0;border:1px solid #65502e;border-radius:12px;background:#241e15;color:#f1d69e;padding:12px 14px;font-size:13px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}label.field{display:block;color:var(--muted);font-size:13px;font-weight:650;margin:13px 0}input:not([type=checkbox]):not([type=radio]),textarea,select{display:block;width:100%;background:#242424;border:1px solid #47433c;color:var(--fg);border-radius:10px;padding:12px;margin-top:5px;min-width:0}input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:19px;height:19px}.check{display:flex;gap:10px;align-items:center;margin:12px 0}.btn{border:0;background:var(--gold);color:#211a0e;font-weight:800;padding:11px 16px;border-radius:10px}.alt{border:1px solid #655435;background:#252118;color:var(--gold);border-radius:10px;padding:10px 13px;font-weight:750}.full{width:100%;margin-top:10px}.btn:hover{background:#f8d88e}.status{min-height:22px;color:var(--gold);font-size:13px;margin-top:12px;overflow-wrap:anywhere}.tabs{display:flex;gap:8px;overflow:auto;padding:2px 2px 8px}.tab{white-space:nowrap;border:1px solid var(--line);background:#232323;color:var(--muted);border-radius:100px;font-size:13px;font-weight:750;padding:9px 16px}.tab.active{background:var(--gold);color:#16120b;border-color:var(--gold)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.stack{display:grid;gap:10px}.item{border:1px solid var(--line);background:#1d1d1d;border-radius:14px;padding:14px;overflow-wrap:anywhere}.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.item-info{flex:1;min-width:0}.item p{margin:5px 0}.tag{font-size:12px;font-weight:750;border-radius:20px;padding:5px 9px;background:#313028;color:var(--gold);display:inline-block}.tag.green{background:#1c3122;color:var(--green)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols label{margin:6px 0}.empty{padding:22px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}a{color:var(--gold)}@media(max-width:540px){.shell{padding:0 14px}.header{min-height:70px}.panel{padding:15px}h1{font-size:27px}.cols{grid-template-columns:1fr}.section-head h2{font-size:19px}}
+.login{max-width:440px;margin:42px auto 25px;padding:28px}.login p{margin:8px 0 18px}.hero{margin:23px 0 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.hero p{margin-top:6px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.metric b{display:block;color:var(--gold);font-size:clamp(19px,4vw,32px);letter-spacing:-.8px;overflow-wrap:anywhere}.order-lines{white-space:pre-wrap;margin:12px 0;padding:10px;background:#161616;border-radius:10px}.order-actions{display:flex;align-items:end;gap:9px}.order-actions label{flex:1;margin:0}.alert-order{position:fixed;top:20px;left:5%;width:90%;z-index:9999;background:#211b10;border:3px solid #ebc36b;border-radius:16px;padding:24px;text-align:center;color:#fff;box-shadow:0 0 25px #ebc36b}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.toolbar .field{flex:1;min-width:150px;margin:0}.page-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.store-control{display:flex;gap:10px;align-items:center;flex-wrap:wrap}@media(max-width:540px){.login{padding:22px;margin-top:28px}.hero{align-items:flex-start}.metrics{gap:7px}.metric{padding:10px}.metric small{font-size:11px}.order-actions{flex-wrap:wrap}.order-actions .alt{width:100%}}
+</style></head><body>
+<header><div class="shell header"><div class="logo"><span class="mark" aria-label="ROT10"></span><div><b>ROT<span>10</span></b><small>PAINEL ADMINISTRATIVO</small></div></div><button class="alt" id="logout" hidden>Sair</button></div></header>
 <main class="shell">
-<div class="notice"><b>Ambiente de testes.</b> Use apenas pedidos fictícios. Cardápio conectado. Nenhum pedido comercial é recebido.</div>
-<section id="loginPanel" class="panel login">
-<h1>Acesso restrito</h1>
-<p class="muted">Entre com o usuário administrativo cadastrado no Supabase.</p>
-<form id="loginForm">
-<label class="field">E-mail<input name="email" type="email" autocomplete="username" required placeholder="Seu e-mail"></label>
-<label class="field">Senha<input name="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label>
-<button id="loginBtn" class="btn full" type="submit">Entrar no painel</button>
-</form>
-<p id="loginStatus" class="status" role="status" aria-live="polite"></p>
-</section>
+<div class="notice" id="commercialNotice">Aguardando autenticação. Os pedidos reais são liberados somente após a preparação comercial.</div>
+<section id="loginPanel" class="panel login"><h1>Acesso restrito</h1><p class="muted">Entre com o usuário administrativo cadastrado no Supabase.</p><form id="loginForm"><label class="field">E-mail<input name="email" type="email" autocomplete="username" required></label><label class="field">Senha<input name="password" type="password" autocomplete="current-password" required></label><button id="loginBtn" class="btn full" type="submit">Entrar no painel</button></form><p id="loginStatus" class="status" role="status"></p></section>
 <section id="dashboard" hidden>
 <div class="hero"><div><h1>Gerencie sua loja</h1><p class="muted">ROT10 Delivery · Balneário Camboriú</p></div><button class="alt" id="refresh">Atualizar</button></div>
-<div class="metrics">
-<div class="metric"><small class="muted">Produtos</small><b id="metricProducts">—</b></div>
-<div class="metric"><small class="muted">Pedidos de teste</small><b id="metricOrders">—</b></div>
-<div class="metric"><small class="muted">Total entregue (teste)</small><b id="metricRevenue">—</b></div>
-</div>
-<nav class="tabs" aria-label="Seções do painel">
-<button class="tab active" data-tab="products" type="button">Cardápio</button>
-<button class="tab" data-tab="orders" type="button">Pedidos</button>
-<button class="tab" data-tab="finance" type="button">Financeiro</button>
-<button class="tab" data-tab="settings" type="button">Configurações</button>
-</nav>
+<div class="panel"><div class="store-control"><span class="tag" id="storeState">Consultando</span><button type="button" class="btn" id="toggleOpen">Abrir/fechar loja</button><button type="button" class="alt" id="soundBtn">Ativar som</button></div><p id="storeDetails" class="muted" style="margin-top:8px"></p><p id="orderAlert" class="status" role="status" aria-live="polite">Monitorando pedidos a cada 10 segundos.</p><p class="muted">Mantenha o painel aberto e o som ativado. Navegadores podem limitar alertas em segundo plano.</p></div>
+<div class="toolbar"><button class="tab active" id="modeReal">Pedidos reais</button><button class="tab" id="modeTest">Pedidos de teste</button></div>
+<div class="metrics"><div class="metric"><small class="muted">Produtos</small><b id="metricProducts">—</b></div><div class="metric"><small class="muted">Pedidos</small><b id="metricOrders">—</b></div><div class="metric"><small class="muted">Total entregue</small><b id="metricRevenue">—</b></div></div>
+<nav class="tabs" aria-label="Seções do painel"><button class="tab active" data-tab="products" type="button">Cardápio</button><button class="tab" data-tab="orders" type="button">Pedidos</button><button class="tab" data-tab="finance" type="button">Financeiro</button><button class="tab" data-tab="settings" type="button">Configurações</button></nav>
 <p id="appStatus" class="status" role="status" aria-live="polite"></p>
-<section id="productsPanel">
-<div class="section-head"><h2>Produtos cadastrados</h2><button class="btn" id="newProduct">+ Novo produto</button></div>
-<div id="productEditor" class="panel" hidden>
-<div class="section-head"><h2 id="editorTitle">Novo produto</h2><button type="button" class="alt" id="cancelEdit">Fechar</button></div>
-<form id="productForm">
-<label class="field">Nome<input name="name" maxlength="100" required placeholder="Ex.: Hot dog clássico"></label>
-<div class="cols"><label class="field">Categoria<input name="category" list="categoryList" maxlength="60" required placeholder="Ex.: Hot dogs"><datalist id="categoryList"><option>Hot dogs</option><option>Lanches</option><option>Açaí</option><option>Bebidas</option><option>Porções</option></datalist></label>
-<label class="field">Preço (R$)<input name="price" type="number" min="0" max="10000" step=".01" required placeholder="10,00"></label></div>
-<label class="field">Descrição<textarea name="description" rows="3" maxlength="500" placeholder="Ingredientes e informações"></textarea></label>
-<label class="field">Link HTTPS da foto (opcional)<input name="image" type="url" maxlength="1000" placeholder="https://..."></label>
-<label class="check"><input name="available" type="checkbox" checked> Disponível no cardápio</label>
-<button id="saveProduct" class="btn full" type="submit">Salvar produto</button>
-</form>
-</div>
-<div id="productList" class="stack"></div>
-</section>
-<section id="ordersPanel" hidden>
-<div class="section-head"><h2>Pedidos simulados</h2><button class="alt" id="soundBtn" type="button">Ativar som</button></div>
-<p id="orderAlert" class="status" role="status" aria-live="polite">Monitorando pedidos a cada 10 segundos.</p>
-<p class="muted">Pedidos fictícios enviados pelo cardápio aparecem aqui. Atualização automática enquanto o painel estiver aberto.</p>
-<div id="orderList" class="stack" style="margin-top:14px"></div>
-</section>
-<section id="financePanel" hidden>
-  <div class="panel">
-    <h2>Financeiro ROT10</h2>
-    <p class="muted">Relatório de vendas finalizadas (teste)</p>
+<section id="productsPanel"><div class="section-head"><h2>Produtos cadastrados</h2><button class="btn" id="newProduct">+ Novo produto</button></div>
+<div id="productEditor" class="panel" hidden><div class="section-head"><h2 id="editorTitle">Novo produto</h2><button type="button" class="alt" id="cancelEdit">Fechar</button></div><form id="productForm">
+<label class="field">Nome<input name="name" maxlength="100" required></label><div class="cols"><label class="field">Categoria<input name="category" list="categoryList" maxlength="60" required><datalist id="categoryList"><option>Hot dogs</option><option>Lanches</option><option>Açaí</option><option>Bebidas</option><option>Porções</option></datalist></label><label class="field">Preço (R$)<input name="price" type="number" min="0" max="10000" step=".01" required></label></div>
+<label class="field">Descrição<textarea name="description" rows="3" maxlength="500"></textarea></label><label class="field">Link HTTPS da foto (opcional)<input name="image" type="url" maxlength="1000" placeholder="https://..."></label><label class="check"><input name="available" type="checkbox" checked> Disponível no cardápio</label><button id="saveProduct" class="btn full" type="submit">Salvar produto</button></form></div><div id="productList" class="stack"></div></section>
+<section id="ordersPanel" hidden><div class="section-head"><h2 id="ordersTitle">Pedidos reais</h2></div>
+<div class="toolbar"><label class="field">Buscar nome, telefone ou código<input type="search" id="orderSearch" placeholder="Buscar pedido"></label></div><div class="toolbar" id="orderFilters"></div><div id="orderList" class="stack"></div><div class="page-controls"><button class="alt" id="orderPrev">Anterior</button><span class="muted" id="orderPage"></span><button class="alt" id="orderNext">Próxima</button></div></section>
+<section id="financePanel" hidden><div class="panel"><h2>Financeiro ROT10</h2><p id="financeTitle" class="muted">Vendas reais finalizadas</p><div class="tabs" style="margin:16px 0"><button class="tab active" data-period="today">Hoje</button><button class="tab" data-period="week">Semana</button><button class="tab" data-period="month">Mês</button></div>
+<div class="metrics"><div class="metric"><small>Faturamento bruto</small><b id="financeRevenue">R$ 0,00</b></div><div class="metric"><small>Vendas</small><b id="financeSales">0</b></div><div class="metric"><small>Ticket médio</small><b id="financeAverage">R$ 0,00</b></div><div class="metric"><small>Taxas de entrega incluídas</small><b id="financeDelivery">R$ 0,00</b></div></div>
+<h2 style="margin-top:20px">Formas de pagamento</h2><div class="metrics"><div class="metric"><small>Pix</small><b id="financePix">R$ 0,00</b></div><div class="metric"><small>Dinheiro</small><b id="financeCash">R$ 0,00</b></div><div class="metric"><small>Cartão</small><b id="financeCard">R$ 0,00</b></div><div class="metric"><small>Não informado</small><b id="financeUnknown">R$ 0,00</b></div></div><p class="muted" id="financeNote"></p><h2 style="margin-top:20px">Histórico de vendas</h2><div id="financeHistory" class="stack" style="margin-top:12px"></div><div class="page-controls"><button class="alt" id="financePrev">Anterior</button><span class="muted" id="financePage"></span><button class="alt" id="financeNext">Próxima</button></div></div></section>
+<section id="settingsPanel" hidden><div class="panel"><h2>Configurações da loja</h2><p class="muted">Informações públicas exibidas no cardápio.</p><form id="settingsForm"><label class="field">Nome do estabelecimento<input name="business_name" maxlength="100" required></label><label class="field">WhatsApp comercial (DDI + DDD + número)<input name="whatsapp" inputmode="numeric" maxlength="13"></label><label class="field">Endereço de retirada<input name="pickup_address" maxlength="200" required></label><label class="field">Taxa de entrega em R$ (0 = grátis)<input name="delivery_fee" type="number" min="0" max="10000" step=".01" required></label><label class="field">Horário automático<input value="Todos os dias, das 19h à meia-noite" readonly></label><p class="muted">O servidor libera pedidos somente nesse horário e quando a loja estiver manualmente aberta. O horário fixo pode ser alterado futuramente no banco.</p><button class="btn full" id="saveSettings" type="submit">Salvar configurações</button></form></div></section>
+</section></main>
+<div id="newOrderAlert" class="alert-order" hidden><h1 class="gold">NOVO PEDIDO!</h1><p id="newOrderMessage"></p><button class="btn full" id="confirmAlert">CONFIRMAR RECEBIMENTO</button></div>
 
-    <div class="tabs" style="margin:16px 0">
-      <button class="alt" id="financeToday" type="button">Hoje</button>
-      <button class="alt" id="financeWeek" type="button">Semana</button>
-      <button class="alt" id="financeMonth" type="button">Mês</button>
-    </div>
-
-    <div class="metrics">
-      <div class="metric">
-        <small>Faturamento</small>
-        <b id="financeRevenue">R$ 0,00</b>
-      </div>
-      <div class="metric">
-        <small>Vendas</small>
-        <b id="financeSales">0</b>
-      </div>
-      <div class="metric">
-        <small>Ticket médio</small>
-        <b id="financeAverage">R$ 0,00</b>
-      </div>
-      <div class="metric">
-        <small>Taxas de entrega</small>
-        <b id="financeDelivery">R$ 0,00</b>
-      </div>
-    </div>
-
-    <h2 style="margin-top:20px">Formas de pagamento</h2>
-
-    <div class="metrics" style="margin-top:12px">
-      <div class="metric">
-        <small>Pix</small>
-        <b id="financePix">R$ 0,00</b>
-      </div>
-      <div class="metric">
-        <small>Dinheiro</small>
-        <b id="financeCash">R$ 0,00</b>
-      </div>
-      <div class="metric">
-        <small>Cartão</small>
-        <b id="financeCard">R$ 0,00</b>
-      </div>
-      <div class="metric">
-  <small>Não informado</small>
-  <b id="financeUnknown">R$ 0,00</b>
-      </div>
-    </div>
-
-    <h2 style="margin-top:20px">Histórico de vendas</h2>
-    <div id="financeHistory" class="stack" style="margin-top:12px"></div>
-  </div>
-</section>
-<section id="settingsPanel" hidden>
-<div class="panel">
-<h2>Configurações da loja</h2>
-<p class="muted">Configuração de teste: as informações públicas aparecem no cardápio após atualização.</p>
-<form id="settingsForm">
-<label class="field">Nome do estabelecimento<input name="business_name" maxlength="100" required></label>
-<label class="field">WhatsApp comercial (DDI + DDD + número)<input name="whatsapp" inputmode="numeric" maxlength="13" placeholder="5547999999999"></label>
-<label class="field">Endereço de retirada<input name="pickup_address" maxlength="200" placeholder="Endereço oficial"></label>
-<label class="field">Taxa de entrega em R$ (deixe em branco para combinar)<input name="delivery_fee" type="number" min="0" max="10000" step=".01"></label>
-<label class="field">Horário de funcionamento (informativo)<textarea name="hours" rows="3" maxlength="500" placeholder="Ex.: terça a domingo, 18h às 23h"></textarea></label>
-<label class="check"><input name="is_open" type="checkbox"> Marcar como aberto (teste)</label>
-<button class="btn full" id="saveSettings" type="submit">Salvar configurações</button>
-</form></div>
-</section>
-</section>
-</main>
 <script>
 'use strict';
-// Somente URL e chave PUBLICÁVEL. Nunca inserir secret/service_role/senha aqui.
 const BASE='https://oqslvlegejguvztifqir.supabase.co';
 const PUBLIC_KEY='sb_publishable_tebH0tWdje2Z8pefk7B3Kg_rAVJexFL';
 const $=id=>document.getElementById(id);
-const money=cents=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100);
+const money=c=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(c/100);
+const dateFormat=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'});
+const dateKey=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'});
 const states={received:'Recebido',preparing:'Preparando',ready:'Pronto',out_for_delivery:'Saiu para entrega',delivered:'Entregue',cancelled:'Cancelado'};
-let token=null, expiresAt=0, active=false, sessionVersion=0, products=[],orders=[],settings=null,editingId=null,loading=false;
-let orderPolling=false,orderSaving=false,knownOrders=null,sound=null,soundEnabled=false;const orderDrafts=new Map();
+const payments={Pix:'Pix',Dinheiro:'Dinheiro',Cartao:'Cartão',CartaoCredito:'Cartão de crédito',CartaoDebito:'Cartão de débito'};
+const orderFields='id,customer_name,customer_phone,fulfillment,address,payment_method,payment_detail,change_for_cents,notes,items,subtotal_cents,delivery_fee_cents,status,is_test,created_at,delivered_at';
+let token=null,refreshToken=null,expiresAt=0,authRefreshing=null,session=0,active=false,userId='',products=[],orders=[],settings=null,storeState=null,viewTest=false,modeChosen=false,tab='products',editingId=null,loading=false,polling=false,saving=false,orderFilter='all',orderPage=0,financePage=0,period='today',knownOrders=null,sound=null,soundEnabled=false,alarmTimer=null,alertOrders=[],dismissed=new Set();
+const drafts=new Map(), PAGE=20;
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
-function status(message){$('appStatus').textContent=message;}
-function errorMessage(e){return e instanceof Error?e.message:'Ocorreu um erro.';}
-function resetSession(message=''){
- sessionVersion++;token=null;expiresAt=0;active=false;loading=false;knownOrders=null;orderDrafts.clear();soundEnabled=false;$('soundBtn').textContent='Ativar som';$('orderAlert').textContent='Monitorando pedidos a cada 10 segundos.';if(sound){sound.close().catch(()=>{});sound=null;}products=[];orders=[];settings=null;editingId=null;
- $('dashboard').hidden=true;$('logout').hidden=true;$('loginPanel').hidden=false;
- $('loginStatus').textContent=message;$('loginForm').reset();$('loginBtn').disabled=false;
- $('productList').replaceChildren();$('orderList').replaceChildren();$('productForm').reset();$('settingsForm').reset();$('productEditor').hidden=true;
- $('metricProducts').textContent='—';$('metricOrders').textContent='—';$('metricRevenue').textContent='—';status('');
+function status(s){$('appStatus').textContent=s;}
+function error(e){return e?.message||'Ocorreu um erro.';}
+function safeDate(v){try{return dateFormat.format(new Date(v));}catch{return 'Data não informada';}}
+function dateParts(v){const parts=dateKey.formatToParts(new Date(v));const get=t=>Number(parts.find(p=>p.type===t)?.value);return [get('year'),get('month'),get('day')];}
+function dayNum(v){const [y,m,d]=dateParts(v);return Math.floor(Date.UTC(y,m-1,d)/86400000);}
+function fee(o){return o.fulfillment==='pickup'?0:Number.isSafeInteger(o.delivery_fee_cents)?o.delivery_fee_cents:null;}
+function total(o){return Number(o.subtotal_cents||0)+(fee(o)??0);}
+function pay(o){return payments[o.payment_detail]||payments[o.payment_method]||'Não informado';}
+function cents(v){if(v===''||!Number.isFinite(Number(v))||Number(v)<0||Number(v)>10000)throw new Error('Informe um valor válido.');return Math.round(Number(v)*100);}
+function selected(){return orders.filter(o=>o.is_test===viewTest);}
+function stopAlert(){clearInterval(alarmTimer);alarmTimer=null;alertOrders=[];$('newOrderAlert').hidden=true;}
+function reset(message=''){
+ session++;active=false;token=null;refreshToken=null;expiresAt=0;authRefreshing=null;userId='';loading=false;polling=false;saving=false;knownOrders=null;dismissed=new Set();drafts.clear();stopAlert();soundEnabled=false;if(sound){sound.close().catch(()=>{});sound=null;}products=[];orders=[];settings=null;storeState=null;editingId=null;viewTest=false;modeChosen=false;
+ $('dashboard').hidden=true;$('logout').hidden=true;$('loginPanel').hidden=false;$('loginStatus').textContent=message;$('loginForm').reset();$('loginBtn').disabled=false;$('productEditor').hidden=true;$('productList').replaceChildren();$('orderList').replaceChildren();$('financeHistory').replaceChildren();$('orderSearch').value='';$('settingsForm').reset();$('productForm').reset();$('soundBtn').textContent='Ativar som';$('commercialNotice').textContent='Aguardando autenticação.';status('');
 }
-async function request(path,opts={},requiresSession=true){
- const version=sessionVersion;
- if(requiresSession&&(!token||Date.now()>=expiresAt)){
-  resetSession('Sessão expirada. Entre novamente.');throw new Error('Sessão expirada.');
- }
- const headers={apikey:PUBLIC_KEY,'Content-Type':'application/json',...opts.headers};
- if(requiresSession)headers.Authorization='Bearer '+token;
- let res;
- try{res=await fetch(BASE+path,{...opts,headers,cache:'no-store',redirect:'error'});}
- catch{throw new Error('Não foi possível conectar ao Supabase. Confira a internet e o endereço do projeto.');}
- if(version!==sessionVersion)throw new Error('Sessão encerrada.');
- const text=await res.text();let data=null;
- if(text){try{data=JSON.parse(text);}catch{data=null;}}
- if(!res.ok){
-  if(requiresSession&&res.status===401)resetSession('Sessão encerrada. Entre novamente.');
-  throw new Error(data?.message||data?.msg||data?.error_description||('Erro na conexão ('+res.status+').'));
- }
- if(text&&!data)throw new Error('Resposta inesperada do servidor.');
- return data;
+async function raw(path,opts={},bearer=null){let res;try{res=await fetch(BASE+path,{...opts,headers:{apikey:PUBLIC_KEY,'Content-Type':'application/json',...(bearer?{Authorization:'Bearer '+bearer}:{}),...opts.headers},cache:'no-store',redirect:'error'});}catch{throw new Error('Não foi possível conectar ao Supabase.');}
+ const t=await res.text();let data=null;if(t){try{data=JSON.parse(t);}catch{throw new Error('Resposta inesperada do servidor.');}}if(!res.ok){const e=new Error(data?.message||data?.msg||data?.error_description||'Erro '+res.status);e.http=res.status;throw e;}return data;}
+function setTokens(result){if(!result?.access_token||!result?.refresh_token)throw new Error('Resposta de login incompleta.');token=result.access_token;refreshToken=result.refresh_token;expiresAt=Date.now()+Number(result.expires_in||3600)*1000;}
+async function ensureToken(){
+ if(!token)throw new Error('Sessão encerrada.');if(Date.now()<expiresAt-60000)return;
+ if(!authRefreshing){const version=session;authRefreshing=(async()=>{try{const r=await raw('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:refreshToken})});if(version!==session)throw new Error('Sessão encerrada.');setTokens(r);}catch(e){if(version===session)reset('Sessão expirada. Entre novamente.');throw e;}finally{if(version===session)authRefreshing=null;}})();}
+ await authRefreshing;
 }
-const rest=(table,query='',opts={})=>request('/rest/v1/'+table+(query?'?'+query:''),opts);
-const filter=(name,value)=>name+'=eq.'+encodeURIComponent(value);
-async function login(email,password){
- const result=await request('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})},false);
- if(!result?.access_token||!result?.user?.id)throw new Error('Resposta de login incompleta.');
- token=result.access_token;expiresAt=Date.now()+Number(result.expires_in||3600)*1000;
- const rows=await rest('admins','select=user_id&'+filter('user_id',result.user.id));
- if(!Array.isArray(rows)||rows.length!==1||rows[0].user_id!==result.user.id)throw new Error('Esta conta não tem permissão administrativa.');
- active=true;$('loginPanel').hidden=true;$('dashboard').hidden=false;$('logout').hidden=false;showTab('products');
- await refresh();
+async function request(path,opts={}){const version=session;await ensureToken();if(version!==session)throw new Error('Sessão encerrada.');try{const result=await raw(path,opts,token);if(version!==session)throw new Error('Sessão encerrada.');return result;}catch(e){if(e.http===401&&version===session)reset('Sessão encerrada. Entre novamente.');throw e;}}
+const rest=(table,q='',opts={})=>request('/rest/v1/'+table+(q?'?'+q:''),opts);
+const rpc=(name,args={})=>rest('rpc/'+name,'',{method:'POST',body:JSON.stringify(args)});
+const eq=(key,value)=>key+'=eq.'+encodeURIComponent(value);
+async function loadOrders(){
+ const all=[],limit=100;for(let offset=0;;offset+=limit){const rows=await rest('orders','select='+orderFields+'&order=created_at.desc,id.desc&limit='+limit+'&offset='+offset);if(!Array.isArray(rows))throw new Error('Falha ao carregar pedidos.');all.push(...rows);if(rows.length<limit)break;}return all;
 }
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();$('loginBtn').disabled=true;$('loginStatus').textContent='Verificando acesso...';
- const email=e.target.elements.email.value.trim(),password=e.target.elements.password.value;
- e.target.elements.password.value='';
- try{await login(email,password);}catch(e){resetSession(errorMessage(e));}
- finally{$('loginBtn').disabled=false;}
-});
-$('logout').onclick=async()=>{
- if(!token){resetSession();return;}
- $('logout').disabled=true;
- try{await request('/auth/v1/logout?scope=local',{method:'POST'});}catch{}finally{resetSession('Você saiu do painel.');$('logout').disabled=false;}
-};
-function showTab(tab){
- for(const t of ['products','orders','finance','settings'])$(t+'Panel').hidden=t!==tab;
- for(const b of document.querySelectorAll('[data-tab]')){
-  b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));
- }
-}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginStatus').textContent='Verificando acesso...';const version=session;try{const f=e.target.elements,result=await raw('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:f.email.value.trim(),password:f.password.value})});f.password.value='';if(version!==session)return;setTokens(result);userId=result?.user?.id;if(!userId)throw new Error('Usuário não identificado.');const rows=await rest('admins','select=user_id&'+eq('user_id',userId));if(!Array.isArray(rows)||rows.length!==1||rows[0].user_id!==userId)throw new Error('Esta conta não tem permissão administrativa.');active=true;$('loginPanel').hidden=true;$('dashboard').hidden=false;$('logout').hidden=false;showTab('orders');await refresh();}catch(e){if(version===session)reset(error(e));}finally{$('loginBtn').disabled=false;}};
+$('logout').onclick=async()=>{try{await request('/auth/v1/logout?scope=local',{method:'POST'});}catch{}finally{reset('Você saiu do painel.');}};
+function showTab(t){tab=t;for(const n of ['products','orders','finance','settings'])$(n+'Panel').hidden=n!==t;for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-pressed',String(b.dataset.tab===t));}}
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>showTab(b.dataset.tab);
-async function loadAllOrders(){
-  const todos=[];
-  const limite=100;
-  let offset=0;
-
-  while(true){
-    const lote=await rest(
-      'orders',
-      'select=*&is_test=eq.true&order=created_at.desc,id.desc&limit='+limite+'&offset='+offset
-    );
-
-    if(!Array.isArray(lote)){
-      throw new Error('Erro ao carregar pedidos.');
-    }
-
-    todos.push(...lote);
-
-    if(lote.length<limite)break;
-
-    offset+=lote.length;
-  }
-
-  return todos;
+function setMode(test,manual=true){if(manual)modeChosen=true;viewTest=test;orderPage=financePage=0;orderFilter='all';$('modeReal').classList.toggle('active',!test);$('modeTest').classList.toggle('active',test);$('ordersTitle').textContent=test?'Pedidos de teste':'Pedidos reais';$('financeTitle').textContent=test?'Vendas fictícias finalizadas':'Vendas reais finalizadas';renderOrders();renderMetrics();}
+$('modeReal').onclick=()=>setMode(false);$('modeTest').onclick=()=>setMode(true);
+function renderStore(){
+ $('commercialNotice').textContent=settings?.accept_real_orders?'Modo comercial liberado. Pedidos dependem do horário e abertura manual.':'Preparação comercial: pedidos reais bloqueados. Use apenas a área de testes.';
+ $('storeState').textContent=storeState?.available?'Loja aberta':settings?.accept_real_orders===false?'Comercial bloqueado':'Loja fechada';$('storeState').className='tag'+(storeState?.available?' green':'');
+ $('toggleOpen').textContent=settings?.is_open?'Fechar loja manualmente':'Abrir loja manualmente';$('toggleOpen').disabled=!settings||saving;
+ $('storeDetails').textContent=(storeState?.hours||'Todos os dias, das 19h à meia-noite')+' · '+(settings?.is_open?'Abertura manual ligada':'Abertura manual desligada')+(storeState?.within_hours?' · Dentro do horário':' · Fora do horário');
 }
-  async function refresh(){
- if(!active||loading||orderPolling)return;loading=true;$('refresh').disabled=true;status('Atualizando informações...');
- try{
-  const result=await Promise.all([
-   rest('products','select=*&order=created_at.desc&limit=500'),
-loadAllOrders(),
-   rest('store_settings','select=*&id=eq.1')
-  ]);
-  if(!active)return;
-  if(!result.every(Array.isArray)||!result[2].length)throw new Error('Não foi possível carregar as tabelas do projeto.');
-  products=result[0];acceptOrders(result[1]);settings=result[2][0];
-  renderProducts();renderOrders();fillSettings();
-  status('Atualizado. O painel está conectado.');
- }catch(e){if(active)status(errorMessage(e));}
- finally{loading=false;$('refresh').disabled=false;}
+async function refresh(){
+ if(!active||loading||polling)return;loading=true;$('refresh').disabled=true;const version=session;status('Atualizando informações...');
+ try{const [p,o,s,st]=await Promise.all([rest('products','select=*&order=created_at.desc&limit=500'),loadOrders(),rest('store_settings','select=*&id=eq.1'),rpc('rot10_store_state')]);if(version!==session||!active)return;if(!Array.isArray(p)||!Array.isArray(o)||!Array.isArray(s)||s.length!==1||!st)throw new Error('Dados indisponíveis.');products=p;settings=s[0];storeState=st;if(!modeChosen)setMode(settings.accept_real_orders!==true,false);acceptOrders(o);renderProducts();renderOrders();renderMetrics();fillSettings();renderStore();status('Atualizado. Painel conectado.');}catch(e){if(active&&version===session)status(error(e));}finally{if(version===session){loading=false;$('refresh').disabled=false;}}
 }
 $('refresh').onclick=refresh;
-function renderMetrics(){
-  $('metricProducts').textContent=products.length;
-  $('metricOrders').textContent=orders.length;
-
-  const revenue=orders.filter(o=>o.status==='delivered')
-    .reduce((sum,o)=>sum+Number(o.subtotal_cents||0)+Number(o.delivery_fee_cents||0),0);
-
-  $('metricRevenue').textContent=money(revenue);
-
-  renderFinance();
+function renderMetrics(){$('metricProducts').textContent=products.length;const rows=selected();$('metricOrders').textContent=rows.length;$('metricRevenue').textContent=money(rows.filter(o=>o.status==='delivered').reduce((s,o)=>s+total(o),0));renderFinance();}
+function periodRows(){const now=new Date(),today=dayNum(now),[y,m,d]=dateParts(now),week=today-((new Date(Date.UTC(y,m-1,d)).getUTCDay()+6)%7),month=Math.floor(Date.UTC(y,m-1,1)/86400000),start=period==='week'?week:period==='month'?month:today;
+ return selected().filter(o=>{if(o.status!=='delivered')return false;try{const dt=new Date(o.delivered_at||o.created_at),n=dayNum(dt);return dt<=now&&n>=start&&n<=today;}catch{return false;}}).sort((a,b)=>new Date(b.delivered_at||b.created_at)-new Date(a.delivered_at||a.created_at));}
+function paginate(rows,page){const pages=Math.max(1,Math.ceil(rows.length/PAGE));page=Math.max(0,Math.min(page,pages-1));return {rows:rows.slice(page*PAGE,(page+1)*PAGE),page,pages};}
+function pageLabel(id,prev,next,p){$(id).textContent='Página '+(p.page+1)+' de '+p.pages;$(prev).disabled=p.page===0;$(next).disabled=p.page>=p.pages-1;}
+function renderFinance(){
+ const list=periodRows(),revenue=list.reduce((s,o)=>s+total(o),0),delivery=list.reduce((s,o)=>s+(fee(o)??0),0);const sums={Pix:0,Dinheiro:0,Cartao:0,Unknown:0};
+ for(const o of list){const pay=o.payment_detail||o.payment_method;const key=['Cartao','CartaoCredito','CartaoDebito'].includes(pay)?'Cartao':pay==='Pix'||pay==='Dinheiro'?pay:'Unknown';sums[key]+=total(o);}
+ $('financeRevenue').textContent=money(revenue);$('financeSales').textContent=list.length;$('financeAverage').textContent=money(list.length?Math.round(revenue/list.length):0);$('financeDelivery').textContent=money(delivery);$('financePix').textContent=money(sums.Pix);$('financeCash').textContent=money(sums.Dinheiro);$('financeCard').textContent=money(sums.Cartao);$('financeUnknown').textContent=money(sums.Unknown);
+ $('financeNote').textContent='Valores brutos registrados, não confirmação bancária de recebimento.'+(list.some(o=>!o.delivered_at)?' Vendas antigas sem data de conclusão usam a data do pedido.':'')+(list.some(o=>fee(o)===null)?' Taxas antigas não informadas não estão no total.':'');
+ const p=paginate(list,financePage);financePage=p.page;const node=$('financeHistory');node.replaceChildren();if(!p.rows.length)node.append(el('p','Nenhuma venda neste período.','empty'));for(const o of p.rows){const item=el('article',undefined,'item');item.append(el('h3',money(total(o)),'gold'),el('p',safeDate(o.delivered_at||o.created_at),'muted'),el('p',o.customer_name||'Cliente'),el('p','Pagamento: '+pay(o)),el('p',o.fulfillment==='pickup'?'Retirada':'Entrega: '+(fee(o)===null?'A combinar':money(fee(o)))));node.append(item);}pageLabel('financePage','financePrev','financeNext',p);for(const b of document.querySelectorAll('[data-period]'))b.classList.toggle('active',b.dataset.period===period);
 }
-
-function renderFinance(periodo){
-  periodo=periodo||renderFinance.periodo||'today';
-  renderFinance.periodo=periodo;
-
-  const agora=new Date();
-  const inicio=new Date(agora);
-  inicio.setHours(0,0,0,0);
-
-  if(periodo==='week'){
-    inicio.setDate(inicio.getDate()-((inicio.getDay()+6)%7));
-  }
-
-  if(periodo==='month'){
-    inicio.setDate(1);
-  }
-
-  const vendas=orders.filter(o=>{
-    const data=new Date(o.created_at);
-    return o.status==='delivered' &&
-      data>=inicio && data<=agora;
-  });
-
-  const taxa=o=>o.fulfillment==='pickup'
-    ? 0 : Number(o.delivery_fee_cents||0);
-
-  const total=o=>Number(o.subtotal_cents||0)+taxa(o);
-
-  const faturamento=vendas.reduce((s,o)=>s+total(o),0);
-  const entrega=vendas.reduce((s,o)=>s+taxa(o),0);
-
-  const pix=vendas.filter(o=>o.payment_detail==='Pix')
-    .reduce((s,o)=>s+total(o),0);
-
-  const dinheiro=vendas.filter(o=>o.payment_detail==='Dinheiro')
-    .reduce((s,o)=>s+total(o),0);
-
-  const cartao=vendas.filter(o=>
-    ['Cartao','CartaoCredito','CartaoDebito'].includes(o.payment_detail))
-    .reduce((s,o)=>s+total(o),0);
-
-  $('financeRevenue').textContent=money(faturamento);
-  $('financeSales').textContent=vendas.length;
-  $('financeAverage').textContent=money(vendas.length?faturamento/vendas.length:0);
-  $('financeDelivery').textContent=money(entrega);
-  $('financePix').textContent=money(pix);
-  $('financeCash').textContent=money(dinheiro);
-  $('financeCard').textContent=money(cartao);
-$('financeUnknown').textContent=money(faturamento-pix-dinheiro-cartao);
-  const historico=$('financeHistory');
-historico.replaceChildren();
-
-if(!vendas.length){
-  historico.append(el('p','Nenhuma venda neste período.','muted'));
-}
-
-for(const o of vendas){
-  const item=el('div',undefined,'item');
-  item.append(
-    el('h3',money(total(o)),'gold'),
-    el('p',new Date(o.created_at).toLocaleString('pt-BR'),'muted'),
-    el('p','Pagamento: '+(o.payment_detail||'Não informado')),
-    el('p',o.fulfillment==='pickup'?'Retirada':'Entrega')
-  );
-  historico.append(item);
-}
-  for(const [id,p] of [
-    ['financeToday','today'],
-    ['financeWeek','week'],
-    ['financeMonth','month']
-  ]){
-    $(id).style.background=periodo===p?'#ebc36b':'#222';
-    $(id).style.color=periodo===p?'#111':'#ebc36b';
-  }
-}
-
-$('financeToday').onclick=()=>renderFinance('today');
-$('financeWeek').onclick=()=>renderFinance('week');
-$('financeMonth').onclick=()=>renderFinance('month');
-function renderProducts(){
- const list=$('productList');list.replaceChildren();
- if(!products.length)list.append(el('div','Nenhum produto cadastrado. Toque em Novo produto para começar.','empty'));
- for(const p of products){
-  const article=el('article',undefined,'item'),row=el('div',undefined,'item-top'),info=el('div',undefined,'item-info');
-  info.append(el('h3',p.name),el('p',p.category,'muted'),el('p',money(p.price_cents),'gold'));
-  const tag=el('span',p.available?'Disponível':'Indisponível','tag'+(p.available?' green':''));info.append(tag);
-  const edit=el('button','Editar','alt');edit.type='button';edit.onclick=()=>editProduct(p);
-  row.append(info,edit);article.append(row);
-  if(p.description)article.append(el('p',p.description,'muted'));
-  list.append(article);
- }
- renderMetrics();
-}
-function editProduct(p=null){
- editingId=p?p.id:null;const f=$('productForm');f.reset();
- $('editorTitle').textContent=p?'Editar produto':'Novo produto';
- f.elements.name.value=p?.name||'';f.elements.category.value=p?.category||'';
- f.elements.price.value=p?Number(p.price_cents)/100:'';
- f.elements.description.value=p?.description||'';f.elements.image.value=p?.image_url||'';
- f.elements.available.checked=p?p.available:true;
- $('productEditor').hidden=false;$('productEditor').scrollIntoView({block:'nearest',behavior:'smooth'});
-}
-$('newProduct').onclick=()=>editProduct();
-$('cancelEdit').onclick=()=>{$('productEditor').hidden=true;editingId=null;};
-function cents(input){const n=Number(input);if(!Number.isFinite(n)||n<0||n>10000)throw new Error('Informe um valor válido.');return Math.round(n*100);}
-$('productForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!active)return;
- const f=e.target.elements;const name=f.name.value.trim(),category=f.category.value.trim(),photo=f.image.value.trim();
- if(!name||!category){status('Preencha nome e categoria.');return;}
- if(photo&&!/^https:\/\//i.test(photo)){status('Use um endereço de foto HTTPS.');return;}
- $('saveProduct').disabled=true;status('Salvando produto...');
- try{
-  const record={name,category,price_cents:cents(f.price.value),description:f.description.value.trim(),image_url:photo,available:f.available.checked};
-  const updated=editingId?await rest('products',filter('id',editingId),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(record)}):
-   await rest('products','',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({...record,id:crypto.randomUUID()})});
-  if(!Array.isArray(updated)||updated.length!==1)throw new Error('O produto não foi salvo. Confira as permissões.');
-  $('productEditor').hidden=true;editingId=null;await refresh();status('Produto salvo no banco.');
- }catch(e){if(active)status(errorMessage(e));}
- finally{$('saveProduct').disabled=false;}
-});
+for(const b of document.querySelectorAll('[data-period]'))b.onclick=()=>{period=b.dataset.period;financePage=0;renderFinance();};$('financePrev').onclick=()=>{financePage--;renderFinance();};$('financeNext').onclick=()=>{financePage++;renderFinance();};
+function renderProducts(){const list=$('productList');list.replaceChildren();if(!products.length)list.append(el('p','Nenhum produto cadastrado.','empty'));for(const p of products){const a=el('article',undefined,'item'),row=el('div',undefined,'item-top'),info=el('div',undefined,'item-info');info.append(el('h3',p.name),el('p',p.category,'muted'),el('p',money(p.price_cents),'gold'),el('span',p.available?'Disponível':'Indisponível','tag'+(p.available?' green':'')));const b=el('button','Editar','alt');b.type='button';b.onclick=()=>editProduct(p);row.append(info,b);a.append(row);if(p.description)a.append(el('p',p.description,'muted'));list.append(a);}}
+function editProduct(p=null){editingId=p?.id||null;const f=$('productForm').elements;$('productForm').reset();$('editorTitle').textContent=p?'Editar produto':'Novo produto';f.name.value=p?.name||'';f.category.value=p?.category||'';f.price.value=p?p.price_cents/100:'';f.description.value=p?.description||'';f.image.value=p?.image_url||'';f.available.checked=p?p.available:true;$('productEditor').hidden=false;$('productEditor').scrollIntoView({behavior:'smooth',block:'nearest'});}
+$('newProduct').onclick=()=>editProduct();$('cancelEdit').onclick=()=>{$('productEditor').hidden=true;editingId=null;};
+$('productForm').onsubmit=async e=>{e.preventDefault();if(!active||saving)return;saving=true;$('saveProduct').disabled=true;try{const f=e.target.elements,name=f.name.value.trim(),category=f.category.value.trim(),photo=f.image.value.trim();if(!name||!category)throw new Error('Preencha nome e categoria.');if(photo&&!/^https:\/\//i.test(photo))throw new Error('Use uma foto com link HTTPS.');const record={name,category,price_cents:cents(f.price.value),description:f.description.value.trim(),image_url:photo,available:f.available.checked};const r=await rest('products',editingId?eq('id',editingId):'',{method:editingId?'PATCH':'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(editingId?record:{...record,id:crypto.randomUUID()})});if(!Array.isArray(r)||r.length!==1)throw new Error('Produto não salvo.');$('productEditor').hidden=true;editingId=null;await refresh();status('Produto salvo.');}catch(e){if(active)status(error(e));}finally{saving=false;$('saveProduct').disabled=false;}};
+function filterGroup(o){return ['delivered','cancelled'].includes(o.status)?'finished':o.status;}
 function renderOrders(){
- const list=$('orderList');list.replaceChildren();
- const filtros = [
-  ['all', 'Todos'],
-  ['received', 'Novos'],
-  ['preparing', 'Preparando'],
-  ['ready', 'Prontos'],
-  ['finished', 'Finalizados'],
-  ['other', 'Outros']
-];
-
-const grupo = o => {
-  if(o.status === 'delivered' || o.status === 'cancelled') return 'finished';
-  if(['received','preparing','ready'].includes(o.status)) return o.status;
-  return 'other';
-};
-
-const selecionado = renderOrders.filtro || 'all';
-
-const barra = document.createElement('div');
-barra.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px;';
-
-for(const [valor, nome] of filtros){
-  const botao = document.createElement('button');
-  const quantidade = orders.filter(o => valor === 'all' || grupo(o) === valor).length;
-
-  botao.textContent = nome + ' (' + quantidade + ')';
-  botao.type = 'button';
-  botao.style.cssText = 'padding:10px 14px;border:1px solid #ebc36b;border-radius:12px;font-weight:bold;';
-  botao.style.background = selecionado === valor ? '#ebc36b' : '#242424';
-  botao.style.color = selecionado === valor ? '#111' : '#ebc36b';
-
-  botao.onclick = () => {
-    renderOrders.filtro = valor;
-    renderOrders();
-  };
-
-  barra.appendChild(botao);
+ const data=selected(),filters=[['all','Todos'],['received','Novos'],['preparing','Preparando'],['ready','Prontos'],['out_for_delivery','Em entrega'],['finished','Finalizados']];const bar=$('orderFilters');bar.replaceChildren();for(const [key,label] of filters){const b=el('button',label+' ('+data.filter(o=>key==='all'||filterGroup(o)===key).length+')','tab'+(orderFilter===key?' active':''));b.type='button';b.onclick=()=>{orderFilter=key;orderPage=0;renderOrders();};bar.append(b);}
+ const term=$('orderSearch').value.trim().toLowerCase(),search=o=>!term||[o.customer_name,o.customer_phone,o.id].some(v=>String(v||'').toLowerCase().includes(term));const visible=data.filter(o=>(orderFilter==='all'||filterGroup(o)===orderFilter)&&search(o));const p=paginate(visible,orderPage);orderPage=p.page;const list=$('orderList');list.replaceChildren();if(!p.rows.length)list.append(el('p','Nenhum pedido nesta categoria.','empty'));
+ for(const o of p.rows){const a=el('article',undefined,'item'),top=el('div',undefined,'item-top'),info=el('div',undefined,'item-info');info.append(el('h3',o.customer_name||'Cliente'),el('p',safeDate(o.created_at),'muted'),el('p','Pedido: '+o.id,'muted'));top.append(info,el('span',states[o.status]||o.status,'tag'));a.append(top);
+  a.append(el('p',(o.fulfillment==='delivery'?'Entrega':'Retirada')+(o.address?' · '+o.address:''),'muted'));if(o.customer_phone)a.append(el('p','Telefone: '+o.customer_phone,'muted'));
+  if(Array.isArray(o.items))a.append(el('div',o.items.map(i=>i.quantity+'× '+(i.name||'Produto')+(Number.isSafeInteger(i.unitPriceCents)?' — '+money(i.unitPriceCents*i.quantity):'')).join('\n'),'order-lines'));
+  const f=fee(o);a.append(el('p','Subtotal: '+money(o.subtotal_cents)),el('p','Entrega: '+(o.fulfillment==='pickup'?'Retirada no local':f===null?'A combinar':f===0?'Grátis':money(f)),'muted'),el('p',(f===null?'Total sem entrega: ':'Total: ')+money(total(o)),'gold'),el('p','Pagamento: '+pay(o),'muted'));
+  if(Number.isSafeInteger(o.change_for_cents)){a.append(el('p','Troco para: '+money(o.change_for_cents),'muted'));if(f!==null&&o.change_for_cents>=total(o))a.append(el('p','Troco a devolver: '+money(o.change_for_cents-total(o)),'muted'));}if(o.notes)a.append(el('p','Observações: '+o.notes,'muted'));
+  const controls=el('div',undefined,'order-actions'),label=el('label','Status','field'),select=el('select');for(const [key,val] of Object.entries(states)){const opt=el('option',val);opt.value=key;select.append(opt);}select.value=drafts.get(o.id)||o.status;select.onchange=()=>drafts.set(o.id,select.value);label.append(select);const b=el('button','Salvar status','alt');b.type='button';b.onclick=()=>saveOrder(o,select.value,b);controls.append(label,b);a.append(controls);list.append(a);
+ }pageLabel('orderPage','orderPrev','orderNext',p);
 }
-
-list.appendChild(barra);
-
-const visiveis = orders.filter(o =>
-  selecionado === 'all' || grupo(o) === selecionado
-);
-
-if(!visiveis.length){
-  list.append(el('div','Nenhum pedido nesta categoria.','empty'));
-}
-
-for(const o of visiveis){
-  const article=el('article',undefined,'item'),top=el('div',undefined,'item-top'),info=el('div',undefined,'item-info');
-  info.append(el('h3',o.customer_name),el('p',new Date(o.created_at).toLocaleString('pt-BR'),'muted'));
-  top.append(info,el('span',states[o.status]||o.status,'tag'));article.append(top);
-  const mode=o.fulfillment==='delivery'?'Entrega':'Retirada';
-  article.append(el('p',mode+(o.address?' · '+o.address:''),'muted'));
-  if(Array.isArray(o.items)){
-   article.append(el('div',o.items.map(i=>i.quantity+'× '+(i.name||'Produto')).join('\n'),'order-lines'));
-  }
-  const orderMoney = cents =>
-  new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
-  }).format(cents / 100);
-
-const paymentNames = {
-  Pix: 'Pix',
-  Dinheiro: 'Dinheiro',
-  Cartao: 'Cartão',
-  CartaoCredito: 'Cartão de crédito',
-  CartaoDebito: 'Cartão de débito'
-};
-
-const deliveryFee = o.fulfillment === 'pickup'
-  ? 0 : o.delivery_fee_cents;
-
-const total = Number.isSafeInteger(deliveryFee)
-  ? o.subtotal_cents + deliveryFee : null;
-
-if (o.customer_phone) {
-  article.append(el('p', 'Telefone: ' + o.customer_phone, 'muted'));
-}
-
-article.append(
-  el('p', 'Subtotal: ' + orderMoney(o.subtotal_cents)),
-  el('p', 'Entrega: ' + (o.fulfillment === 'pickup'
-    ? 'Retirada no local'
-    : deliveryFee === 0 ? 'Grátis'
-    : total === null ? 'A combinar'
-    : orderMoney(deliveryFee)), 'muted'),
-  el('p', total === null
-    ? 'Total sem entrega: ' + orderMoney(o.subtotal_cents)
-    : 'Total: ' + orderMoney(total)),
-  el('p', 'Pagamento: ' +
-    (paymentNames[o.payment_detail || o.payment_method]
-    || o.payment_method), 'muted')
-);
-
-if (Number.isSafeInteger(o.change_for_cents)) {
-  article.append(
-    el('p', 'Troco para: ' + orderMoney(o.change_for_cents), 'muted')
-  );
-  if (total !== null && o.change_for_cents >= total) {
-    article.append(
-      el('p', 'Troco a devolver: ' +
-        orderMoney(o.change_for_cents - total), 'muted')
-    );
-  }
-}
-
-if (o.notes && (!o.is_test || !o.payment_detail)) {
-  article.append(el('p', 'Observações: ' + o.notes, 'muted'));
-         }
-  const actions=el('div',undefined,'order-actions'),label=el('label','Status','field'),select=el('select');
-  for(const [value,title] of Object.entries(states)){const opt=el('option',title);opt.value=value;select.append(opt);}
-  select.value=orderDrafts.get(o.id)||o.status;select.onchange=()=>orderDrafts.set(o.id,select.value);label.append(select);const save=el('button','Salvar status','alt');save.type='button';
-  save.onclick=async()=>{
-   if(orderSaving||orderPolling){status('Aguarde a atualização dos pedidos e tente novamente.');return;}orderSaving=true;save.disabled=true;status('Atualizando pedido...');
-   try{
-    const result=await rest('orders',filter('id',o.id)+'&is_test=eq.true',{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status:select.value})});
-    if(!Array.isArray(result)||result.length!==1)throw new Error('Não foi possível alterar o pedido.');
-    orderDrafts.delete(o.id);await refresh();status('Status do pedido atualizado.');
-   }catch(e){if(active)status(errorMessage(e));}finally{save.disabled=false;orderSaving=false;}
-  };
-  actions.append(label,save);article.append(actions);list.append(article);
- }
- renderMetrics();
-}
-function acceptOrders(next){
- const ids=new Set(next.map(o=>o.id));
- if(knownOrders){
-  const fresh=next.filter(o=>!knownOrders.has(o.id));
-  if(fresh.length){
-   $('orderAlert').textContent=fresh.length===1?'Novo pedido de teste recebido!':fresh.length+' novos pedidos de teste recebidos!';
-  let aviso = document.getElementById('rot10NovoPedido');
-
-if(!aviso){
-  aviso = document.createElement('div');
-  aviso.id = 'rot10NovoPedido';
-  aviso.style.cssText = 'position:fixed;top:20px;left:5%;width:90%;z-index:9999;background:#211b10;border:3px solid #ebc36b;border-radius:16px;padding:24px;text-align:center;color:#fff;box-shadow:0 0 25px #ebc36b;';
-
-  aviso.innerHTML = `
-    <h1 style="color:#ebc36b;font-size:28px">
-      NOVO PEDIDO!
-    </h1>
-    <p>Confira os novos pedidos recebidos.</p>
-    <button id="rot10Confirmar"
-      style="background:#ebc36b;color:#111;border:0;border-radius:10px;padding:16px;width:100%;margin-top:20px;font-weight:bold;">
-      CONFIRMAR RECEBIMENTO
-    </button>
-  `;
-
-  document.body.appendChild(aviso);
-
-  playAlert();
-
-  const repetir = setInterval(()=>{
-    if(!active || !aviso.isConnected){
-      clearInterval(repetir);
-      aviso.remove();
-      return;
-    }
-    playAlert();
-  },5000);
-
-  document.getElementById('rot10Confirmar').onclick = ()=>{
-    clearInterval(repetir);
-    aviso.remove();
-  };
-}
-  }
- }
- knownOrders=ids;orders=next;
- for(const id of orderDrafts.keys())if(!ids.has(id))orderDrafts.delete(id);
-}
-function playAlert(){
-  if(!soundEnabled || !sound || sound.state !== 'running') return;
-  try {
-    const now = sound.currentTime;
-
-    for(let i = 0; i < 12; i++){
-      const osc = sound.createOscillator();
-      const gain = sound.createGain();
-      const start = now + i * 0.4;
-
-      osc.type = 'square';
-      osc.frequency.value = i % 2 === 0 ? 1500 : 2200;
-
-      gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(1.0, start + 0.01);
-      gain.gain.setValueAtTime(1.0, start + 0.28);
-      gain.gain.linearRampToValueAtTime(0.001, start + 0.35);
-
-      osc.connect(gain);
-      gain.connect(sound.destination);
-      osc.start(start);
-      osc.stop(start + 0.36);
-    }
-  } catch(e){}
-}
- 
-$('soundBtn').onclick=async()=>{
- if(soundEnabled){soundEnabled=false;$('soundBtn').textContent='Ativar som';return;}
- try{
-  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw new Error();
-  if(!sound)sound=new Audio();await sound.resume();soundEnabled=true;$('soundBtn').textContent='Som ligado';playAlert();$('orderAlert').textContent='Som ativado para novos pedidos enquanto o painel estiver aberto.';
- }catch{$('orderAlert').textContent='Seu navegador não permitiu o som. Os alertas visuais continuam.';}
-};
-async function pollOrders(){
- if(!active||loading||orderPolling||orderSaving||document.visibilityState!=='visible')return;
- orderPolling=true;const version=sessionVersion;
- try{
-  const next=await loadAllOrders();
-  if(!active||version!==sessionVersion||!Array.isArray(next))return;
-  const changed=JSON.stringify(next)!==JSON.stringify(orders);
-  acceptOrders(next);if(changed)renderOrders();else renderMetrics();
- }catch(e){if(active)$('orderAlert').textContent='Não foi possível atualizar os pedidos. Aguardando nova tentativa.';}
- finally{orderPolling=false;}
-}
-setInterval(pollOrders,10000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pollOrders();});
-function fillSettings(){
- if(!settings)return;const f=$('settingsForm').elements;
- f.business_name.value=settings.business_name||'';f.whatsapp.value=settings.whatsapp||'';
- f.pickup_address.value=settings.pickup_address||'';f.delivery_fee.value=settings.delivery_fee_cents==null?'':Number(settings.delivery_fee_cents)/100;
- f.hours.value=settings.opening_hours?.text||'';f.is_open.checked=Boolean(settings.is_open);
-}
-$('settingsForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!active||!settings)return;
- const f=e.target.elements,whatsapp=f.whatsapp.value.trim(),name=f.business_name.value.trim();
- if(!name){status('Informe o nome do estabelecimento.');return;}
- if(whatsapp&&!/^55\d{10,11}$/.test(whatsapp)){status('Informe o WhatsApp com 55, DDD e número, somente dígitos.');return;}
- $('saveSettings').disabled=true;status('Salvando configurações...');
- try{
-  const record={business_name:name,whatsapp,pickup_address:f.pickup_address.value.trim(),delivery_fee_cents:f.delivery_fee.value===''?null:cents(f.delivery_fee.value),opening_hours:{text:f.hours.value.trim()},is_open:f.is_open.checked};
-  const result=await rest('store_settings','id=eq.1',{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(record)});
-  if(!Array.isArray(result)||result.length!==1)throw new Error('Não foi possível salvar as configurações.');
-  await refresh();status('Configurações salvas.');
- }catch(e){if(active)status(errorMessage(e));}finally{$('saveSettings').disabled=false;}
-});
-// Nenhum token ou senha é salvo no navegador. Sessão termina ao recarregar.
+$('orderSearch').oninput=()=>{orderPage=0;renderOrders();};$('orderPrev').onclick=()=>{orderPage--;renderOrders();};$('orderNext').onclick=()=>{orderPage++;renderOrders();};
+async function saveOrder(o,value,b){if(!active||saving||polling||loading){status('Aguarde a atualização e tente novamente.');return;}if(value===o.status){status('O status já está atualizado.');return;}if(['delivered','cancelled'].includes(o.status)&&!confirm('Alterar status de um pedido já finalizado?'))return;saving=true;b.disabled=true;try{const r=await rest('orders',eq('id',o.id)+'&'+eq('is_test',o.is_test)+'&'+eq('status',o.status)+'&select='+orderFields,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status:value})});if(!Array.isArray(r)||r.length!==1)throw new Error('Pedido não alterado. Atualize o painel.');drafts.delete(o.id);orders=orders.map(x=>x.id===o.id?r[0]:x);renderOrders();renderMetrics();status('Status do pedido atualizado.');}catch(e){if(active)status(error(e));}finally{saving=false;b.disabled=false;}}
+function playAlert(){if(!soundEnabled||!sound||sound.state!=='running')return;try{const now=sound.currentTime;for(let i=0;i<12;i++){const osc=sound.createOscillator(),gain=sound.createGain(),start=now+i*.4;osc.type='square';osc.frequency.value=i%2===0?1500:2200;gain.gain.setValueAtTime(.001,start);gain.gain.linearRampToValueAtTime(1,start+.01);gain.gain.setValueAtTime(1,start+.28);gain.gain.linearRampToValueAtTime(.001,start+.35);osc.connect(gain);gain.connect(sound.destination);osc.start(start);osc.stop(start+.36);}}catch{}}
+$('soundBtn').onclick=async()=>{if(soundEnabled){soundEnabled=false;$('soundBtn').textContent='Ativar som';return;}try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw new Error();if(!sound)sound=new Audio();await sound.resume();soundEnabled=true;$('soundBtn').textContent='Som ligado';playAlert();$('orderAlert').textContent='Som ativado. Mantenha o painel aberto.';}catch{$('orderAlert').textContent='Não foi possível ativar som; os alertas visuais continuam.';}};
+function announce(fresh){const ids=new Set(alertOrders.map(o=>o.id));for(const o of fresh)if(!ids.has(o.id)&&!dismissed.has(o.id))alertOrders.push(o);if(!alertOrders.length)return;const real=alertOrders.filter(o=>!o.is_test).length,test=alertOrders.length-real;$('newOrderMessage').textContent=[real?real+' pedido(s) real(is)':null,test?test+' pedido(s) de teste':null].filter(Boolean).join(' · ');$('newOrderAlert').hidden=false;$('orderAlert').textContent='Novo pedido recebido!';if(!alarmTimer){playAlert();alarmTimer=setInterval(playAlert,5000);}}
+$('confirmAlert').onclick=()=>{const real=alertOrders.some(o=>!o.is_test);for(const o of alertOrders)dismissed.add(o.id);stopAlert();setMode(!real);orderFilter='received';showTab('orders');renderOrders();$('orderAlert').textContent='Recebimento confirmado.';};
+function acceptOrders(next){const initial=knownOrders===null;const fresh=next.filter(o=>o.status==='received'&&!dismissed.has(o.id)&&(initial?!o.is_test:!knownOrders.has(o.id)));knownOrders=new Set(next.map(o=>o.id));orders=next;if(fresh.length)announce(fresh);for(const id of drafts.keys())if(!knownOrders.has(id))drafts.delete(id);}
+async function poll(){if(!active||loading||saving||polling)return;polling=true;const version=session;try{const [next,st]=await Promise.all([loadOrders(),rpc('rot10_store_state')]);if(!active||version!==session)return;const changed=JSON.stringify(next)!==JSON.stringify(orders);acceptOrders(next);storeState=st;if(settings){settings.is_open=st.manual_open;settings.accept_real_orders=st.accept_real_orders;}renderStore();if(changed)renderOrders();renderMetrics();}catch(e){if(active&&version===session)$('orderAlert').textContent='Falha na atualização. Nova tentativa em instantes.';}finally{if(version===session)polling=false;}}
+setInterval(poll,10000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll();});
+function fillSettings(){if(!settings)return;const f=$('settingsForm').elements;f.business_name.value=settings.business_name||'';f.whatsapp.value=settings.whatsapp||'';f.pickup_address.value=settings.pickup_address||'';f.delivery_fee.value=settings.delivery_fee_cents===null?'':settings.delivery_fee_cents/100;}
+async function saveSettings(record){if(!active||saving||polling||loading){status('Aguarde a atualização e tente novamente.');return;}saving=true;$('saveSettings').disabled=true;renderStore();try{const r=await rest('store_settings','id=eq.1',{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(record)});if(!Array.isArray(r)||r.length!==1)throw new Error('Configurações não salvas.');settings=r[0];storeState=await rpc('rot10_store_state');renderStore();status('Configurações salvas.');}catch(e){if(active)status(error(e));}finally{saving=false;$('saveSettings').disabled=false;renderStore();}}
+$('toggleOpen').onclick=()=>{if(settings)saveSettings({is_open:!settings.is_open});};
+$('settingsForm').onsubmit=e=>{e.preventDefault();const f=e.target.elements;try{const name=f.business_name.value.trim(),whatsapp=f.whatsapp.value.trim(),pickup_address=f.pickup_address.value.trim();if(!name||!pickup_address)throw new Error('Informe o nome e endereço.');if(whatsapp&&!/^55\d{10,11}$/.test(whatsapp))throw new Error('Informe o WhatsApp com 55 + DDD + número.');saveSettings({business_name:name,whatsapp,pickup_address,delivery_fee_cents:cents(f.delivery_fee.value),opening_hours:{text:'Todos os dias, das 19h à meia-noite'}});}catch(e){status(error(e));}};
 </script>
-</body>
-</html>
+</body></html>
