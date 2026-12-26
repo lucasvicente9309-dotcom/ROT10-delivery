@@ -1,650 +1,205 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101010">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./rot10-192.png">
-<link rel="apple-touch-icon" href="./rot10-192.png">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://oqslvlegejguvztifqir.supabase.co; img-src https: data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="ROT10 Delivery — cardápio digital demonstrativo.">
-<title>ROT10 Delivery</title>
-<style>.hero {
-  background: #101010 url('./banner-rot10.png') center / contain no-repeat !important;
-  aspect-ratio: 16 / 9;
-  min-height: 0 !important;
-  padding: 0 !important;
-  border-radius: 16px !important;
-}
-.hero > div {
-  display: none !important;
-}
-.track {
-  padding: 8px !important;
-  margin: 8px 0 12px !important;
-}
-.track h2 {
-  font-size: 14px !important;
-  margin: 0 !important;
-}
-.track button {
-  padding: 8px 12px !important;
-  font-size: 13px !important;
-  min-height: 36px !important;
-}
-.track input {
-  padding: 8px !important;
-  font-size: 13px !important;
-}
-
-.brand .mark {
-  background: #101010 url('./rot10-192.png') center/contain no-repeat;
-  font-size: 0;
-  width: 60px;
-  height: 60px;
-  border: none;
-}
-
-.hero .hero-icon {
-  background: url('./rot10-512.png') center/contain no-repeat;
-  font-size: 0;
-  border: none;
-  border-radius: 16px;
-  transform: none;
-  box-shadow: none;
-}
-:root{color-scheme:dark;--bg:#101010;--surface:#1a1a1a;--line:#34322e;--gold:#eac26f;--text:#faf7f0;--muted:#c0bbb2;--radius:18px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;min-height:44px}
-button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-img{display:block;width:100%;height:100%;object-fit:cover}
-.top{border-bottom:1px solid var(--line);background:#141414}
-.wrap{max-width:1060px;margin:auto;padding:0 20px}
-.top-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px}
-.mark{width:45px;height:45px;border-radius:12px;border:1px solid #eac26f;background:linear-gradient(145deg,#2e2412,#111);display:grid;place-items:center;font-size:22px;font-weight:950;color:var(--gold);letter-spacing:-2px}
-.brand-name{font-size:19px;font-weight:900;letter-spacing:-.6px;line-height:1}
-.brand-name span{color:var(--gold)}
-.brand small{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
-.cart-top{background:transparent;color:var(--gold);border:1px solid #6d5a32;border-radius:12px;padding:9px 13px;font-size:13px;font-weight:750}
-.notice{margin-top:18px;background:#211c13;border:1px solid #5c4c2d;color:#f2d99d;border-radius:12px;padding:11px 14px;font-size:13px}
-.hero{border:1px solid #41351f;border-radius:24px;margin-top:18px;padding:clamp(24px,5vw,50px);min-height:220px;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden;background:radial-gradient(ellipse at 100% 20%,#45361c 0%,transparent 65%),#1a1712}
-.hero h1{font-size:clamp(38px,7vw,76px);font-weight:950;line-height:.97;letter-spacing:-.075em;margin:0 0 15px}
-.hero h1 span{color:var(--gold)}
-.hero p{max-width:380px;color:#d4cbbd;margin:0}
-.hero-icon{flex:none;width:clamp(70px,22vw,220px);height:clamp(70px,22vw,220px);border:1px solid #b9934c;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:clamp(32px,9vw,90px);font-weight:950;letter-spacing:-.09em;transform:rotate(-10deg);box-shadow:0 0 0 10px #cfa54e0a,inset 0 0 0 6px #cfa54e11}
-.location{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 26px;color:var(--muted);font-size:13px}
-.location strong{color:var(--text)}
-.track{margin:14px 0 26px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:15px}
-.track h2{margin:0;font-size:20px}.track-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.track form{display:grid;gap:9px;margin-top:12px}.track-id{font-size:12px;overflow-wrap:anywhere;color:var(--muted);margin:10px 0}.track-result{font-weight:850;color:var(--gold);font-size:19px;margin:5px 0}.track-steps{display:grid;gap:8px;margin:14px 0 4px}.track-step{border-left:2px solid #45413a;padding:3px 10px;font-size:13px;color:var(--muted)}.track-step.done{border-color:#8cb895;color:#a7d3b0}.track-step.current{border-color:var(--gold);color:var(--gold);font-weight:800}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.sync{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.sync button{border:1px solid #6d5a32;background:transparent;color:var(--gold);font-size:12px;border-radius:10px;padding:5px 10px;font-weight:750}
-.sync-status{font-size:12px;color:var(--muted);margin:0 0 12px;min-height:18px}
-h2{font-size:25px;letter-spacing:-.7px;margin:0 0 14px}
-.muted{color:var(--muted);font-size:13px}
-.controls{display:grid;gap:10px;margin-bottom:18px}
-.search{display:block;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 15px}
-.categories{display:flex;gap:8px;overflow:auto;padding:3px 3px 7px}
-.chip{color:var(--muted);background:#202020;border:1px solid var(--line);white-space:nowrap;border-radius:100px;padding:9px 15px;font-size:13px;font-weight:700}
-.chip.active{background:var(--gold);border-color:var(--gold);color:#17130b}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:116px}
-.product{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.product-photo{height:145px;background:radial-gradient(circle at 50% 20%,#3b3021,#211f1b 70%);display:grid;place-items:center;color:#c5a76b;position:relative;overflow:hidden}
-.product-photo .food-icon{font-size:47px;filter:grayscale(.35)}
-.photo-label{position:absolute;bottom:8px;left:9px;font-size:10px;color:#d4c4a8;background:#191713cc;padding:3px 7px;border-radius:6px}
-.product-body{padding:15px;display:flex;flex-direction:column;flex:1}
-.product h3{margin:0;font-size:18px;letter-spacing:-.4px}
-.product p{margin:7px 0 18px;color:var(--muted);font-size:13px;flex:1}
-.product-end{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.price{font-size:18px;color:var(--gold);font-weight:850;white-space:nowrap;letter-spacing:-.5px}
-.add{border:1px solid #cda654;border-radius:10px;background:#282316;color:var(--gold);font-weight:800;padding:7px 13px}
-.add:hover,.cart-top:hover{background:#4a3a1c}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#171717f5;border-top:1px solid var(--line);padding:11px 0 calc(11px + env(safe-area-inset-bottom))}
-.bottom-inner{display:flex;align-items:center;gap:14px;justify-content:space-between}
-.bottom small{display:block;color:var(--muted);font-size:12px}
-.bottom strong{font-size:20px;color:var(--gold)}
-.primary{background:var(--gold);color:#19150d;border:0;border-radius:12px;padding:13px 20px;font-weight:850}
-.primary:hover{background:#f6d796}
-.secondary{background:#232323;border:1px solid #555;color:var(--text);border-radius:12px;padding:12px 16px;font-weight:700}
-dialog{background:#151515;color:var(--text);border:1px solid #54472f;border-radius:20px;width:min(540px,calc(100% - 24px));max-height:90dvh;padding:0;overflow:auto}
-dialog::backdrop{background:#000a}
-.dialog-head{position:sticky;top:0;z-index:2;background:#151515;padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.dialog-head h2{margin:0}
-.close{font-size:25px;background:#252525;color:var(--text);border:0;border-radius:50%;width:44px}
-.dialog-body{padding:18px}
-.cart-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid var(--line)}
-.cart-line strong{display:block}
-.quantity{display:flex;align-items:center;gap:8px}
-.quantity button{width:44px;border:1px solid #51452f;background:#262118;color:var(--gold);border-radius:10px;font-size:22px}
-.totals{padding:14px 0;border-bottom:1px solid var(--line)}
-.total-row{display:flex;justify-content:space-between;gap:10px;margin:8px 0}
-.total-row.grand{font-weight:850;color:var(--gold);font-size:17px}
-.form-title{font-size:19px;font-weight:800;margin:23px 0 10px}
-label.field{display:block;color:var(--muted);font-size:13px;margin:13px 0}
-.field input,.field textarea,.field select{display:block;width:100%;border-radius:10px;background:#222;border:1px solid #454545;padding:11px 12px;color:var(--text);margin-top:5px}
-.mode{display:flex;gap:9px;margin:8px 0}
-.mode label{flex:1;display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:12px 10px;border-radius:10px;font-weight:700;font-size:14px}
-input[type=radio]{accent-color:var(--gold)}
-.mode label:has(input:checked){border-color:var(--gold);background:#292317}
-[hidden]{display:none!important}
-.full{width:100%;margin-top:12px}
-#orderPreview{white-space:pre-wrap;overflow-wrap:anywhere;background:#202020;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}
-#status{font-size:13px;color:var(--gold);min-height:20px}
-@media(max-width:700px){.wrap{padding:0 14px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:105px}.product-body{padding:11px}.product h3{font-size:16px}.product p{font-size:12px;margin:6px 0 12px}.price{font-size:15px}.add{padding:6px 9px;font-size:12px}.hero{min-height:175px;border-radius:19px}.hero h1{font-size:43px}.hero p{font-size:13px}}
-@media(max-width:350px){.products{grid-template-columns:1fr}.hero-icon{display:none}}
-</style>
-</head>
-<body>
-<header class="top">
- <div class="wrap top-inner">
-  <div class="brand"><div class="mark" aria-hidden="true">10</div><div><div class="brand-name">ROT<span>10</span></div><small>Delivery</small></div></div>
-  <button class="cart-top" id="topCart">Sacola <span id="topCount">0</span></button>
- </div>
-</header>
-<main class="wrap">
- <div id="demoNotice" class="notice"><strong>Versão de demonstração.</strong> Cardápio integrado ao painel. Envie apenas pedidos fictícios para testar; não recebe pedidos reais.</div>
- <div id="installArea" hidden class="notice"><strong>ROT10 no seu celular</strong><p style="margin:5px 0 10px">Abra o cardápio pela tela inicial.</p><button type="button" id="installApp" class="primary">Instalar aplicativo</button><p id="installStatus" class="muted" style="margin:8px 0 0"></p></div>
- <section class="hero"><div><h1>Deu fome?<br><span>Vai de ROT10.</span></h1><p>Escolha seu lanche, monte seu pedido e decida entre entrega ou retirada.</p></div><div class="hero-icon" aria-hidden="true">10</div></section>
- <div class="location"><strong>Balneário Camboriú – SC</strong><span>•</span><span>Entrega e retirada</span></div>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101010"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://oqslvlegejguvztifqir.supabase.co; img-src 'self' https: data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><link rel="icon" type="image/png" href="./rot10-192.png"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./rot10-192.png"><title>ROT10 Delivery</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--card:#191919;--line:#37342c;--gold:#eac26f;--fg:#f7f4eb;--muted:#bab6ad;--green:#a8daaf;--red:#ffb4aa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:44px}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}.shell{max-width:1060px;margin:auto;padding:0 20px}header{background:#171717;border-bottom:1px solid var(--line)}.header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:78px}.logo{display:flex;gap:11px;align-items:center}.mark{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:#101010 url('./rot10-192.png') center/contain no-repeat;color:transparent}.logo b{font-size:21px;line-height:1;letter-spacing:-.7px}.logo b span,.gold{color:var(--gold)}.logo small{display:block;color:var(--muted);letter-spacing:1.5px;font-size:10px;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.1;letter-spacing:-1.2px}h2{font-size:22px;letter-spacing:-.6px}h3{font-size:17px}.muted{color:var(--muted);font-size:13px}.error{color:var(--red)}.notice{margin:18px 0;border:1px solid #65502e;border-radius:12px;background:#241e15;color:#f1d69e;padding:12px 14px;font-size:13px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}label.field{display:block;color:var(--muted);font-size:13px;font-weight:650;margin:13px 0}input:not([type=checkbox]):not([type=radio]),textarea,select{display:block;width:100%;background:#242424;border:1px solid #47433c;color:var(--fg);border-radius:10px;padding:12px;margin-top:5px;min-width:0}input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:19px;height:19px}.check{display:flex;gap:10px;align-items:center;margin:12px 0}.btn{border:0;background:var(--gold);color:#211a0e;font-weight:800;padding:11px 16px;border-radius:10px}.alt{border:1px solid #655435;background:#252118;color:var(--gold);border-radius:10px;padding:10px 13px;font-weight:750}.full{width:100%;margin-top:10px}.btn:hover{background:#f8d88e}.status{min-height:22px;color:var(--gold);font-size:13px;margin-top:12px;overflow-wrap:anywhere}.tabs{display:flex;gap:8px;overflow:auto;padding:2px 2px 8px}.tab{white-space:nowrap;border:1px solid var(--line);background:#232323;color:var(--muted);border-radius:100px;font-size:13px;font-weight:750;padding:9px 16px}.tab.active{background:var(--gold);color:#16120b;border-color:var(--gold)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.stack{display:grid;gap:10px}.item{border:1px solid var(--line);background:#1d1d1d;border-radius:14px;padding:14px;overflow-wrap:anywhere}.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.item-info{flex:1;min-width:0}.item p{margin:5px 0}.tag{font-size:12px;font-weight:750;border-radius:20px;padding:5px 9px;background:#313028;color:var(--gold);display:inline-block}.tag.green{background:#1c3122;color:var(--green)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols label{margin:6px 0}.empty{padding:22px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}a{color:var(--gold)}@media(max-width:540px){.shell{padding:0 14px}.header{min-height:70px}.panel{padding:15px}h1{font-size:27px}.cols{grid-template-columns:1fr}.section-head h2{font-size:19px}}
+.hero{background:#101010 url('./banner-rot10.png') center/contain no-repeat;aspect-ratio:16/9;border:1px solid #41351f;border-radius:16px;margin-top:18px;overflow:hidden}.location{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0;color:var(--muted);font-size:13px}.location strong{color:var(--fg)}.track{margin:8px 0 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:10px}.track h2{font-size:14px;margin:0}.track button{padding:8px 12px;font-size:13px;min-height:36px}.track-id{font-size:12px;overflow-wrap:anywhere;color:var(--muted);margin:10px 0}.track-steps{display:grid;gap:8px;margin:14px 0 4px}.track-step{border-left:2px solid #45413a;padding:3px 10px;font-size:13px;color:var(--muted)}.track-step.done{border-color:#8cb895;color:#a7d3b0}.track-step.current{border-color:var(--gold);color:var(--gold);font-weight:800}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:116px}.product{border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.product-photo{height:145px;background:radial-gradient(circle at 50% 20%,#3b3021,#211f1b 70%);display:grid;place-items:center;color:#c5a76b;position:relative;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover}.food-icon{font-size:47px;filter:grayscale(.35)}.photo-label{position:absolute;bottom:8px;left:9px;font-size:10px;color:#d4c4a8;background:#191713cc;padding:3px 7px;border-radius:6px}.product-body{padding:15px;display:flex;flex-direction:column;flex:1}.product h3{font-size:18px;letter-spacing:-.4px}.product p{margin:7px 0 18px;color:var(--muted);font-size:13px;flex:1}.product-end{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:18px;color:var(--gold);font-weight:850;white-space:nowrap;letter-spacing:-.5px}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#171717f5;border-top:1px solid var(--line);padding:11px 0 calc(11px + env(safe-area-inset-bottom))}.bottom-inner{display:flex;align-items:center;gap:14px;justify-content:space-between}.bottom small{display:block;color:var(--muted);font-size:12px}.bottom strong{font-size:20px;color:var(--gold)}dialog{background:#151515;color:var(--fg);border:1px solid #54472f;border-radius:20px;width:min(540px,calc(100% - 24px));max-height:90dvh;padding:0;overflow:auto}dialog::backdrop{background:#000a}.dialog-head{position:sticky;top:0;z-index:2;background:#151515;padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.dialog-body{padding:18px}.cart-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid var(--line)}.cart-line strong{display:block}.quantity{display:flex;align-items:center;gap:8px}.quantity button{width:44px;padding:0;font-size:22px}.total-row{display:flex;justify-content:space-between;gap:10px;margin:8px 0}.grand{font-weight:850;color:var(--gold);font-size:17px}.form-title{font-size:19px;font-weight:800;margin:23px 0 10px}.mode{display:flex;gap:9px;margin:8px 0}.mode label{flex:1;display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:12px 10px;border-radius:10px;font-weight:700;font-size:14px}.mode label:has(input:checked){border-color:var(--gold);background:#292317}fieldset{border:0;padding:0;margin:0;min-width:0}#orderPreview{white-space:pre-wrap;overflow-wrap:anywhere;background:#202020;border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.5 system-ui,sans-serif}.promo{text-align:center;background:#161e17;border-color:var(--gold);color:#a8daaf}.promo strong{font-size:22px}#productCount{white-space:nowrap}@media(max-width:700px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:105px}.product-body{padding:11px}.product h3{font-size:16px}.product p{font-size:12px;margin:6px 0 12px}.price{font-size:15px}.product-end .alt{padding:6px 9px;font-size:12px}}@media(max-width:350px){.products{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="shell header"><div class="logo"><div class="mark" aria-label="ROT10"></div><div><b>ROT<span>10</span></b><small>Delivery</small></div></div><button class="alt" id="topCart">Sacola <span id="topCount">0</span></button></div></header>
+<main class="shell">
+ <div id="demoNotice" class="notice" hidden><strong>Modo de testes</strong> · pedidos fictícios, sem compra real e sem dados pessoais.</div>
+ <div id="installArea" class="notice" hidden><strong>ROT10 no seu celular</strong><p class="muted">Abra o cardápio pela tela inicial.</p><button type="button" id="installApp" class="btn full">Instalar aplicativo</button><p id="installStatus" class="muted"></p></div>
+ <section class="hero" role="img" aria-label="Banner ROT10 Delivery"></section>
+ <div id="freeDeliveryBanner" class="notice promo" hidden><strong>🛵 ENTREGA GRÁTIS!</strong><br>Especial de inauguração – Balneário Camboriú</div>
+ <div class="location"><strong>Balneário Camboriú – SC</strong><span>•</span><span>Entrega e retirada</span><span class="tag" id="storeBadge">Consultando…</span></div>
+ <p class="muted" id="hours">Todos os dias, das 19h à meia-noite</p>
+ <p id="storeMessage" class="notice" role="status"></p>
  <section class="track" id="tracking">
-  <div class="track-head"><h2>Acompanhe seu pedido</h2><button class="secondary" id="toggleTrack" type="button">Consultar</button></div>
+  <div class="section-head"><h2>Acompanhe seu pedido</h2><button class="alt" id="toggleTrack" type="button">Consultar</button></div>
   <div id="trackingBody" hidden>
-   <form id="trackForm"><label class="field">Código do pedido de teste<input id="trackInput" placeholder="Cole o identificador do pedido" required maxlength="36" autocomplete="off"></label><button id="lookup" class="primary" type="submit">Consultar status</button></form>
-   <p class="track-id" id="trackId"></p>
-   <p class="track-result" id="trackResult" role="status" aria-live="polite"></p>
-   <div class="track-steps" id="trackSteps"></div>
-   <p class="muted">Atualização automática a cada 10 segundos enquanto esta página estiver aberta e visível.</p>
+   <form id="trackForm"><label class="field">Código de acompanhamento<input id="trackInput" placeholder="Cole o código completo do pedido" required maxlength="80" autocomplete="off"></label><button id="lookup" class="btn" type="submit">Consultar status</button></form>
+   <p class="track-id" id="trackId"></p><button id="copyTrack" class="alt" type="button" hidden>Copiar código</button>
+   <p class="status" id="trackResult" role="status" aria-live="polite"></p><div class="track-steps" id="trackSteps"></div>
+   <p class="muted">Atualização automática a cada 10 segundos com o aplicativo aberto.</p>
   </div>
  </section>
- <div class="section-head"><h2>Cardápio</h2><div class="sync"><span class="muted" id="productCount"></span><button id="refreshMenu" type="button">Atualizar</button></div></div>
- <p id="menuStatus" class="sync-status" role="status" aria-live="polite">Carregando cardápio...</p>
- <div class="controls">
-  <input class="search" id="search" type="search" placeholder="Buscar um lanche..." aria-label="Buscar produtos">
-  <div class="categories" id="categories" aria-label="Categorias"></div>
- </div>
- <section class="products" id="products" aria-label="Produtos"></section>
+ <div class="section-head"><h2>Cardápio</h2><div><span class="muted" id="productCount"></span> <button id="refreshMenu" class="alt" type="button">Atualizar</button></div></div>
+ <p id="menuStatus" class="muted" role="status">Carregando cardápio...</p>
+ <label class="field"><input type="search" id="search" placeholder="Buscar um lanche..." aria-label="Buscar produtos"></label>
+ <div class="tabs" id="categories" aria-label="Categorias"></div><section class="products" id="products" aria-label="Produtos"></section>
 </main>
-<div class="bottom"><div class="wrap bottom-inner"><div><small id="cartCount">0 itens na sacola</small><strong id="cartTotal">R$ 0,00</strong></div><button class="primary" id="openCart">Ver sacola</button></div></div>
+<div class="bottom"><div class="shell bottom-inner"><div><small id="cartCount">0 itens na sacola</small><strong id="cartTotal">R$ 0,00</strong></div><button class="btn" id="openCart">Ver sacola</button></div></div>
 <dialog id="cartDialog" aria-labelledby="cartTitle">
- <div class="dialog-head"><h2 id="cartTitle">Minha sacola</h2><button class="close" id="closeCart" aria-label="Fechar sacola">×</button></div>
- <div class="dialog-body">
-  <div id="cartItems"></div>
-  <section class="totals">
-   <div class="total-row"><span>Subtotal</span><strong id="subtotal"></strong></div>
-   <div class="total-row"><span>Entrega</span><strong id="deliveryCost"></strong></div>
-   <div class="total-row grand"><span id="totalLabel">Total</span><span id="orderTotal"></span></div>
-  </section>
+ <div class="dialog-head"><h2 id="cartTitle">Minha sacola</h2><button class="alt" id="closeCart" aria-label="Fechar sacola">×</button></div>
+ <div class="dialog-body"><div id="cartItems"></div>
+  <section><div class="total-row"><span>Subtotal</span><strong id="subtotal"></strong></div><div class="total-row"><span>Entrega</span><strong id="deliveryCost"></strong></div><div class="total-row grand"><span>Total estimado</span><span id="orderTotal"></span></div></section>
   <form id="checkout">
-   <div class="form-title">Como quer receber?</div>
-   <div class="mode">
-    <label><input type="radio" name="mode" value="delivery" checked> Entrega</label>
-    <label><input type="radio" name="mode" value="pickup"> Retirada</label>
-   </div>
-   <p class="muted" id="fulfillmentInfo"></p>
-   <p class="muted" id="testHint">O pedido de teste usará um nome e endereço fictícios fixos. Não informe dados pessoais.</p>
-   <div class="notice" style="margin-top:12px"><strong>Cliente Teste ROT10</strong><br><span id="testAddress">Endereço fictício em Balneário Camboriú.</span></div>
-   <fieldset id="customerFields" hidden disabled style="border:0;padding:0;margin:0">
-
-  <div class="form-title">Dados do cliente</div>
-
-  <label class="field">Nome completo
-    <input name="customerName" maxlength="100" placeholder="Seu nome completo" required>
-  </label>
-
-  <label class="field">Telefone / WhatsApp
-    <input type="tel" name="customerPhone" maxlength="20" placeholder="(47) 99999-9999" required>
-  </label>
-
-  <fieldset id="deliveryFields" style="border:0;padding:0;margin:0">
-
-    <div class="form-title">Endereço de entrega</div>
-
-    <label class="field">Bairro
-      <input name="district" maxlength="80" required>
-    </label>
-
-    <label class="field">Rua
-      <input name="street" maxlength="120" required>
-    </label>
-
-    <label class="field">Número
-      <input name="houseNumber" maxlength="15" required>
-    </label>
-
-    <label class="field">Complemento / referência
-      <input name="extra" maxlength="150">
-    </label>
-
-  </fieldset>
-
-  <label class="field">Observações do pedido
-    <textarea name="customerNotes" maxlength="300" placeholder="Ex.: sem milho, sem mostarda..."></textarea>
-  </label>
-
-</fieldset>
-
-<label class="field">Forma de pagamento
-  <select name="payment" required>
-    <option value="">Selecione</option>
-    <option>Pix</option>
-    <option>Cartão de crédito</option>
-    <option>Cartão de débito</option>
-    <option>Dinheiro</option>
-  </select>
-</label>
-
-<label class="field" id="changeField" hidden>
-  Precisa de troco para quanto?
-  <input type="number" name="changeFor" min="0" step="0.01" placeholder="Ex.: 50,00" disabled>
-</label>
-   <button type="submit" class="primary full" id="prepareOrder">Simular pedido</button>
+    <div class="form-title">Como quer receber?</div>
+    <div class="mode"><label><input type="radio" name="mode" value="delivery" checked> Entrega</label><label><input type="radio" name="mode" value="pickup"> Retirada</label></div>
+    <p class="muted" id="fulfillmentInfo"></p><p id="testHint" class="notice" hidden>Usaremos somente dados fictícios.</p>
+    <fieldset id="customerFields">
+      <div class="form-title">Dados do cliente</div>
+      <label class="field">Nome completo<input name="customerName" minlength="2" maxlength="100" required autocomplete="name"></label>
+      <label class="field">Telefone / WhatsApp<input type="tel" name="customerPhone" maxlength="20" required autocomplete="tel" placeholder="(47) 99999-9999"></label>
+      <fieldset id="deliveryFields">
+        <div class="form-title">Endereço de entrega</div>
+        <p class="muted">Entregamos exclusivamente em Balneário Camboriú – SC.</p>
+        <label class="field">Bairro<input name="district" minlength="2" maxlength="80" required></label>
+        <label class="field">Rua<input name="street" minlength="2" maxlength="120" required autocomplete="address-line1"></label>
+        <label class="field">Número<input name="houseNumber" maxlength="15" required></label>
+        <label class="field">Complemento / referência<input name="extra" maxlength="150" autocomplete="address-line2"></label>
+        <label class="check"><input type="checkbox" name="cityConfirm" required> Confirmo que o endereço é em Balneário Camboriú.</label>
+      </fieldset>
+      <label class="field">Observações do pedido<textarea name="customerNotes" maxlength="300" placeholder="Ex.: sem milho, sem mostarda..."></textarea></label>
+      <p class="muted">Seus dados serão usados pelo ROT10 para atender e entregar o pedido.</p>
+    </fieldset>
+    <label class="field">Forma de pagamento<select name="payment" required><option value="">Selecione</option><option value="Pix">Pix</option><option value="CartaoCredito">Cartão de crédito</option><option value="CartaoDebito">Cartão de débito</option><option value="Dinheiro">Dinheiro</option></select></label>
+    <p class="muted">Pagamento combinado com o estabelecimento. Não informe dados de cartão neste aplicativo.</p>
+    <label class="field" id="changeField" hidden>Precisa de troco para quanto?<input type="number" name="changeFor" min="0" max="1000000" step="0.01" placeholder="Ex.: 50,00" disabled></label>
+    <button type="submit" class="btn full" id="prepareOrder">Revisar pedido</button>
   </form>
-  <section id="preview" hidden>
-   <div class="form-title">Resumo do pedido</div>
-   <pre id="orderPreview"></pre>
-   <button class="secondary full" id="copyOrder">Copiar resumo</button>
-   <button type="button" class="primary full" id="sendOrder" hidden>Enviar pedido de teste</button>
-   <button type="button" class="primary full" id="trackSent" hidden>Acompanhar pedido</button>
-  </section>
-  <p id="status" role="status" aria-live="polite"></p>
+  <section id="preview" hidden><div class="form-title">Resumo do pedido</div><pre id="orderPreview"></pre><button class="alt full" id="copyOrder" type="button">Copiar resumo</button><button type="button" class="btn full" id="sendOrder">Confirmar e enviar pedido</button><button type="button" class="alt full" id="trackSent" hidden>Acompanhar pedido</button><a id="whatsappSent" class="btn full" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer" hidden>Enviar resumo pelo WhatsApp</a></section><p id="status" class="status" role="status" aria-live="polite"></p>
  </div>
 </dialog>
+
 <script>
 'use strict';
-// ======================================================
-// CONFIGURAÇÃO — editar quando houver informações oficiais.
-// Não coloque senhas, chaves privadas ou dados de clientes aqui.
-// Use somente como demonstração no GitHub Pages.
-// ======================================================
-const CONFIG = {
-  demo: true,
-  businessName: 'ROT10 Delivery',
-  city: 'Balneário Camboriú - SC',
-  whatsapp: '', // DDI + DDD + número, apenas dígitos. Adicionar na hospedagem comercial.
-  pickupAddress: '', // Endereço oficial confirmado.
-  deliveryFeeCents: null, // null = a combinar. Ex.: 500 = R$ 5,00.
-  currency: 'BRL'
-};
-// API pública: somente leitura de produtos disponíveis e configurações.
 const API_BASE='https://oqslvlegejguvztifqir.supabase.co';
 const API_KEY='sb_publishable_tebH0tWdje2Z8pefk7B3Kg_rAVJexFL';
-let PRODUCTS=[];
-let menuReady=false, menuLoading=false, menuFailed=false;
-// ======================================================
-// Aplicativo. O objeto de pedido é separado da interface para
-// futura integração com API, banco de dados e painel autenticado.
-// ======================================================
-const $ = id => document.getElementById(id);
-const fmt = cents => new Intl.NumberFormat('pt-BR',{style:'currency',currency:CONFIG.currency}).format(cents/100);
-const productById = new Map(PRODUCTS.map(p=>[p.id,p]));
-const STORAGE_KEY = 'rot10-cart-v2';
-let cart = Object.create(null);
-try {
- const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
- if(saved && typeof saved==='object') for(const [id,qty] of Object.entries(saved)){
-  if(id.length<=200 && Number.isInteger(qty) && qty>0 && qty<=99) cart[id]=Math.min(qty,9);
- }
-} catch{}
-let activeCategory='Todos', preparedOrder=null, requestId=null, sending=false;
-const dialog=$('cartDialog'), form=$('checkout');
-function element(tag,cls,content){
- const el=document.createElement(tag);
- if(cls) el.className=cls;
- if(content!==undefined) el.textContent=content;
- return el;
-}
-function normalize(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
-function lines(){return Object.entries(cart).filter(([id])=>productById.has(id)).map(([id,quantity])=>({product:productById.get(id),quantity}));}
-function count(){return lines().reduce((n,l)=>n+l.quantity,0);}
-function subtotal(){return lines().reduce((n,l)=>n+l.product.priceCents*l.quantity,0);}
+const demo=new URLSearchParams(location.search).get('teste')==='1';
+const $=id=>document.getElementById(id), form=$('checkout'),dialog=$('cartDialog');
+const fmt=c=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(c/100);
+const names={Pix:'Pix',Dinheiro:'Dinheiro',CartaoCredito:'Cartão de crédito',CartaoDebito:'Cartão de débito'};
+const states={received:'Pedido recebido',preparing:'Preparando',ready:'Pronto',out_for_delivery:'Saiu para entrega',delivered:'Entregue',cancelled:'Cancelado'};
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const CART_KEY='rot10-cart-v2'+(demo?'-teste':''), TRACK_KEY=demo?'rot10-last-test-order-v1':'rot10-last-order-v3';
+let products=[],byId=new Map(),cart=Object.create(null),category='Todos',menuReady=false,loading=false,store={},state=null,sending=false,uncertain=false,prepared=null,trackCode='',tracking=false,trackVersion=0,trackResult=null;
+try{const c=JSON.parse(localStorage.getItem(CART_KEY)||'{}');for(const [id,n] of Object.entries(c||{}))if(id.length<=200&&Number.isInteger(n)&&n>0&&n<=9)cart[id]=n;}catch{}
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function status(s){$('status').textContent=s;}
+function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch{}}
+function lines(){return Object.entries(cart).filter(([id])=>byId.has(id)).map(([id,q])=>({p:byId.get(id),q}));}
+function subtotal(){return lines().reduce((n,l)=>n+l.p.price_cents*l.q,0);}
+function count(){return lines().reduce((n,l)=>n+l.q,0);}
 function mode(){return form.elements.mode.value;}
-function fee(){return mode()==='pickup'?0:CONFIG.deliveryFeeCents;}
-function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(cart));}catch{}}
-function invalidate(){if(sending)return;preparedOrder=null;requestId=null;$('preview').hidden=true;$('trackSent').hidden=true;$('status').textContent='';}
-function change(id,delta){
- if(!menuReady||menuLoading||sending||!productById.has(id))return false;
- if(delta>0&&(!cart[id]&&lines().length>=10||cart[id]>=9)){
-  $('status').textContent='Limite de teste: 10 tipos de produto, 9 unidades por tipo.';
-  $('menuStatus').textContent='Limite de teste: 10 tipos e 9 unidades por tipo.';
-  return false;
- }
- const qty=Math.max(0,Math.min(9,(cart[id]||0)+delta));
- if(qty)cart[id]=qty;else delete cart[id];
- persist();invalidate();renderCart();return true;
+function fee(){return mode()==='pickup'?0:(Number.isSafeInteger(store.delivery_fee_cents)&&store.delivery_fee_cents>=0?store.delivery_fee_cents:null);}
+function canOrder(){return menuReady&&!loading&&(demo||state?.available===true)&&fee()!==null;}
+function locked(){return sending||uncertain;}
+async function api(path,body){
+ let r;try{r=await fetch(API_BASE+'/rest/v1/'+path,{method:body===undefined?'GET':'POST',headers:{apikey:API_KEY,'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),cache:'no-store',redirect:'error'});}
+ catch{throw new Error('Conexão indisponível.');}
+ let data;try{data=await r.json();}catch{throw new Error('Resposta não confirmada pelo servidor.');}
+ if(!r.ok){const e=new Error(data?.message||'Falha no servidor ('+r.status+').');e.definite=r.status>=400&&r.status<500;throw e;}return data;
 }
-function renderCategories(){
- $('categories').replaceChildren();
- for(const label of ['Todos',...new Set(PRODUCTS.map(p=>p.category))]){
-  const b=element('button','chip'+(activeCategory===label?' active':''),label);
-  b.type='button';b.setAttribute('aria-pressed',activeCategory===label);
-  b.onclick=()=>{activeCategory=label;renderCategories();renderProducts();};
-  $('categories').append(b);
- }
-}
+function rpc(name,args={}){return api('rpc/'+name,args);}
+function invalidate(){if(locked())return;prepared=null;$('preview').hidden=true;$('sendOrder').hidden=true;$('trackSent').hidden=true;$('whatsappSent').hidden=true;status('');}
+function change(id,delta){if(!menuReady||loading||locked()||!byId.has(id))return false;
+ if(delta>0&&((!cart[id]&&lines().length>=10)||cart[id]>=9)){status('Limite: 10 tipos e 9 unidades de cada produto.');$('menuStatus').textContent='Limite: 10 tipos e 9 unidades de cada produto.';return false;}
+ const q=(cart[id]||0)+delta;if(q>0)cart[id]=q;else delete cart[id];saveCart();invalidate();renderCart();return true;}
+function renderCategories(){$('categories').replaceChildren();for(const c of ['Todos',...new Set(products.map(p=>p.category))]){const b=el('button',c,'tab'+(category===c?' active':''));b.type='button';b.setAttribute('aria-pressed',String(category===c));b.onclick=()=>{category=c;renderCategories();renderProducts();};$('categories').append(b);}}
+function iconFor(c){c=norm(c);return c.includes('hot')?'🌭':c.includes('bebida')?'🥤':c.includes('lanche')?'🍔':c.includes('acai')?'🥣':c.includes('porc')?'🍟':'🍽️';}
 function renderProducts(){
- const term=normalize($('search').value.trim());
- const list=PRODUCTS.filter(p=>(activeCategory==='Todos'||p.category===activeCategory)&&normalize(p.name+' '+p.description+' '+p.category).includes(term));
- $('products').replaceChildren();$('productCount').textContent=list.length+' '+(list.length===1?'produto':'produtos');
- for(const p of list){
-  const card=element('article','product'), photo=element('div','product-photo');
-  function placeholder(){
-   photo.replaceChildren();
-   const icon=element('div','food-icon',p.icon);icon.setAttribute('aria-hidden','true');
-   photo.append(icon,element('span','photo-label','Foto em breve'));
-  }
-  if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=placeholder;photo.append(img);}
-  else placeholder();
-  const body=element('div','product-body'), end=element('div','product-end');
-  const add=element('button','add','+ Adicionar');add.type='button';add.setAttribute('aria-label','Adicionar '+p.name);
-  add.onclick=()=>{if(!change(p.id,1))return;add.textContent='Adicionado ✓';clearTimeout(add.timer);add.timer=setTimeout(()=>add.textContent='+ Adicionar',850);};
-  end.append(element('strong','price',fmt(p.priceCents)),add);
-  body.append(element('h3','',p.name),element('p','',p.description),end);card.append(photo,body);$('products').append(card);
- }
- if(!list.length)$('products').append(element('p','empty',menuLoading?'Carregando cardápio...':menuFailed?'Não foi possível carregar o cardápio. Toque em Atualizar.':PRODUCTS.length?'Nenhum produto encontrado.':'Nenhum produto disponível no momento.'));
+ const q=norm($('search').value),list=products.filter(p=>(category==='Todos'||category===p.category)&&norm(p.name+' '+p.category+' '+(p.description||'')).includes(q));
+ $('products').replaceChildren();$('productCount').textContent=list.length+' produtos';
+ for(const p of list){const a=el('article',undefined,'product'),pic=el('div',undefined,'product-photo');
+  const placeholder=()=>pic.replaceChildren(el('span',iconFor(p.category),'food-icon'),el('span','Foto em breve','photo-label'));
+  let url;try{url=new URL(p.image_url);if(url.protocol!=='https:')url=null;}catch{}
+  if(url){const img=el('img');img.src=url.href;img.alt=p.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=placeholder;pic.append(img);}else placeholder();
+  const b=el('div',undefined,'product-body'),end=el('div',undefined,'product-end'),add=el('button','+ Adicionar','alt');add.type='button';add.onclick=()=>{if(change(p.id,1)){add.textContent='Adicionado ✓';setTimeout(()=>add.textContent='+ Adicionar',850);}};add.setAttribute('aria-label','Adicionar '+p.name);
+  end.append(el('strong',fmt(p.price_cents),'price'),add);b.append(el('h3',p.name),el('p',p.description||''),end);a.append(pic,b);$('products').append(a);
+ }if(!list.length)$('products').append(el('p',loading?'Carregando cardápio...':menuReady?'Nenhum produto encontrado.':'Cardápio indisponível. Toque em Atualizar.','empty'));
+}
+function renderState(){
+ const badge=$('storeBadge');badge.textContent=demo?'Teste':state?.available?'Aberto':'Fechado';badge.className='tag'+(state?.available?' green':'');
+ $('hours').textContent=state?.hours||'Todos os dias, das 19h à meia-noite';
+ $('storeMessage').hidden=demo||state?.available===true;
+ $('storeMessage').textContent=!state?'Não foi possível confirmar a abertura da loja.':!state.accept_real_orders?'Em breve! O cardápio está disponível, mas os pedidos reais ainda não foram liberados.':'Loja fechada no momento. Confira o horário de funcionamento.';
+ $('freeDeliveryBanner').hidden=!menuReady||store.delivery_fee_cents!==0;
 }
 function renderCart(){
- const n=count(), sub=subtotal(), delivery=fee();
- $('topCount').textContent=n;$('cartCount').textContent=n+' '+(n===1?'item':'itens')+' na sacola';
- $('cartTotal').textContent=fmt(sub);$('openCart').textContent='Ver sacola'+(n?' ('+n+')':'');
- $('cartItems').replaceChildren();
- if(!n)$('cartItems').append(element('p','muted','Sua sacola está vazia. Volte ao cardápio e adicione um lanche.'));
- for(const {product:p,quantity} of lines()){
-  const row=element('div','cart-line'), info=element('div'), qty=element('div','quantity');
-  info.append(element('strong','',p.name),element('span','muted',fmt(p.priceCents*quantity)));
-  for(const delta of [-1,0,1]){
-   if(delta===0){qty.append(element('span','',quantity));continue;}
-   const b=element('button','',delta===1?'+':'−');b.type='button';b.setAttribute('aria-label',(delta===1?'Aumentar ':'Diminuir ')+p.name);b.onclick=()=>change(p.id,delta);b.disabled=sending||(delta===1&&quantity===9);qty.append(b);
-  }
-  row.append(info,qty);$('cartItems').append(row);
- }
- $('subtotal').textContent=fmt(sub);
- $('deliveryCost').textContent=delivery===null?'A combinar':delivery===0?'Grátis':fmt(delivery);
- $('totalLabel').textContent=delivery===null?'Total sem entrega':'Total estimado';
- $('orderTotal').textContent=fmt(sub+(delivery??0));
- $('prepareOrder').disabled=!n||!menuReady||menuLoading||sending;
- $('openCart').disabled=!menuReady||menuLoading;
- $('topCart').disabled=!menuReady||menuLoading;
+ const n=count(),sub=subtotal(),f=fee();$('topCount').textContent=n;$('cartCount').textContent=n+' '+(n===1?'item':'itens')+' na sacola';$('cartTotal').textContent=fmt(sub);$('openCart').textContent='Ver sacola'+(n?' ('+n+')':'');
+ $('cartItems').replaceChildren();if(!n)$('cartItems').append(el('p','Sua sacola está vazia.','muted'));
+ for(const {p,q} of lines()){const row=el('div',undefined,'cart-line'),info=el('div'),qty=el('div',undefined,'quantity');info.append(el('strong',p.name),el('span',fmt(p.price_cents*q),'muted'));for(const d of [-1,0,1]){if(!d){qty.append(el('span',q));continue;}const b=el('button',d===1?'+':'−','alt');b.type='button';b.disabled=locked()||(d===1&&q>=9);b.onclick=()=>change(p.id,d);qty.append(b);}row.append(info,qty);$('cartItems').append(row);}
+ $('subtotal').textContent=fmt(sub);$('deliveryCost').textContent=mode()==='pickup'?'Retirada':f===null?'Indisponível':f===0?'Grátis':fmt(f);$('orderTotal').textContent=f===null?'—':fmt(sub+f);
+ $('prepareOrder').disabled=!n||!canOrder()||locked();$('openCart').disabled=!menuReady||loading;$('topCart').disabled=!menuReady||loading;
+ $('prepareOrder').textContent=demo?'Revisar simulação':!canOrder()?'Pedidos indisponíveis':'Revisar pedido';
 }
-function renderMode(){  const cashPayment = form.elements.payment.value === 'Dinheiro';
- $('changeField').hidden = !cashPayment;
- form.elements.changeFor.disabled = !cashPayment || sending;
- if (!cashPayment) form.elements.changeFor.value = '';
-
-let promo = $('freeDeliveryBanner');
- if (!promo) {
-   promo = element('div', 'notice');
-   promo.id = 'freeDeliveryBanner';
-   promo.style.cssText = 'text-align:center;background:#161e17;border:1px solid #eac26f;border-radius:14px;padding:14px;';
-   const title = element('strong', '', '🛵 ENTREGA GRÁTIS!');
-   title.style.cssText = 'color:#76dc91;font-size:22px;';
-   promo.append(title, document.createElement('br'),
-     element('span', '', 'Especial de inauguração - Balneário Camboriú'));
-   document.querySelector('.hero').after(promo);
- }
- promo.hidden = !(menuReady && !menuLoading && CONFIG.deliveryFeeCents === 0);
-
-
- const pickup=mode()==='pickup';
- $('customerFields').hidden = false;
-$('customerFields').disabled = true;
-
-$('deliveryFields').hidden = pickup;
-$('deliveryFields').disabled = pickup;
-
-form.elements.customerName.value = 'Cliente Teste ROT10';
-form.elements.customerPhone.value = 'Telefone fictício';
-form.elements.district.value = 'Bairro fictício';
-form.elements.street.value = 'Endereço fictício';
-form.elements.houseNumber.value = '0';
-
-$('testAddress').closest('.notice').hidden = true;
-
-$('testAddress').textContent=pickup?'Retirada simulada no estabelecimento.':'Endereço fictício em Balneário Camboriú.';
- $('fulfillmentInfo').textContent=pickup?(CONFIG.pickupAddress||'Bairro da Barra — endereço exato a confirmar.'):'Entrega somente em '+CONFIG.city+'. Taxa '+(fee()===null?'a combinar.':fmt(fee())+'.');
+function renderMode(){
+ const pickup=mode()==='pickup',cash=form.elements.payment.value==='Dinheiro';
+ $('customerFields').hidden=demo;$('customerFields').disabled=demo||locked();$('deliveryFields').hidden=pickup;$('deliveryFields').disabled=pickup||demo||locked();
+ $('testHint').hidden=!demo;$('changeField').hidden=!cash;form.elements.changeFor.disabled=!cash||locked();if(!cash&&!locked())form.elements.changeFor.value='';
+ $('fulfillmentInfo').textContent=pickup?(store.pickup_address||'Endereço de retirada a confirmar'):'Entrega somente em Balneário Camboriú – SC.'+(fee()===null?' Taxa ainda não configurada.':' Taxa: '+fmt(fee())+'.');
+ for(const input of form.querySelectorAll('input[name="mode"],select[name="payment"]'))input.disabled=locked();
  renderCart();
 }
-function buildOrder(){
- const data=new FormData(form), isDelivery=mode()==='delivery';
- return {
-  version:1, business:CONFIG.businessName, demonstration:CONFIG.demo,
-  createdAt:new Date().toISOString(),
-  items:lines().map(({product,quantity})=>({id:product.id,name:product.name,unitPriceCents:product.priceCents,quantity})),
-  fulfillment:isDelivery?'delivery':'pickup',
-  customer:'Cliente Teste ROT10',
-  address:isDelivery?{district:'Bairro fictício',street:'Endereço fictício',extra:'',city:CONFIG.city}:null,
-  pickupAddress:isDelivery?null:CONFIG.pickupAddress,
-  payment:String(data.get('payment')||''),
-  notes:'',
-  subtotalCents:subtotal(),deliveryFeeCents:fee(),totalCents:fee()===null?null:subtotal()+fee()
- };
+async function loadMenu(){
+ if(loading||dialog.open||locked())return;loading=true;menuReady=false;$('refreshMenu').disabled=true;$('menuStatus').textContent='Carregando cardápio...';invalidate();renderCart();
+ try{const [rows,config,st]=await Promise.all([api('products?select=id,name,description,category,price_cents,image_url,available&available=eq.true&order=created_at.asc&limit=500'),api('store_settings?select=business_name,delivery_fee_cents,pickup_address,opening_hours,is_open,whatsapp&id=eq.1'),rpc('rot10_store_state')]);if(!Array.isArray(rows)||!Array.isArray(config)||config.length!==1||!st||typeof st.available!=='boolean')throw new Error('Configurações indisponíveis.');
+ products=rows.filter(p=>typeof p.id==='string'&&typeof p.name==='string'&&typeof p.category==='string'&&Number.isSafeInteger(p.price_cents)&&p.price_cents>=0&&p.available===true);byId=new Map(products.map(p=>[p.id,p]));for(const id of Object.keys(cart))if(!byId.has(id))delete cart[id];saveCart();if(!products.some(p=>p.category===category))category='Todos';store=config[0];state=st;menuReady=true;$('menuStatus').textContent='Cardápio atualizado.';
+ }catch(e){state=null;products=[];byId.clear();$('menuStatus').textContent='Não foi possível carregar. Toque em Atualizar.';}finally{loading=false;$('refreshMenu').disabled=false;renderState();renderCategories();renderProducts();renderMode();}
+}
+let stateBusy=false;async function refreshState(){if(!menuReady||loading||stateBusy)return;stateBusy=true;try{const s=await rpc('rot10_store_state');state=s&&typeof s.available==='boolean'?s:null;}catch{state=null;}finally{stateBusy=false;renderState();renderCart();}}
+function build(){
+ const f=form.elements,cash=f.payment.value==='Dinheiro',subtotalCents=subtotal(),deliveryFee=fee();
+ if(deliveryFee===null)throw new Error('Taxa de entrega não configurada.');
+ const customer=demo?{name:'Cliente Teste ROT10',phone:'',district:'Bairro fictício',street:'Endereço fictício',houseNumber:'0',extra:'',notes:''}:{name:f.customerName.value.trim(),phone:f.customerPhone.value.replace(/\D/g,''),district:f.district.value.trim(),street:f.street.value.trim(),houseNumber:f.houseNumber.value.trim(),extra:f.extra.value.trim(),notes:f.customerNotes.value.trim()};
+ if(!demo){if(customer.name.length<2||!/^([0-9]{10,11}|55[0-9]{10,11})$/.test(customer.phone))throw new Error('Informe nome e telefone válidos.');if(mode()==='delivery'&&(customer.district.length<2||customer.street.length<2||!customer.houseNumber||!f.cityConfirm.checked))throw new Error('Confira o endereço de Balneário Camboriú.');}
+ const change=cash&&f.changeFor.value!==''?Math.round(Number(f.changeFor.value)*100):null;
+ if(change!==null&&(!Number.isSafeInteger(change)||change<subtotalCents+deliveryFee))throw new Error('O valor para troco deve ser igual ou superior ao total.');
+ return {items:lines().map(({p,q})=>({id:p.id,name:p.name,quantity:q,unitPriceCents:p.price_cents})),customer,fulfillment:mode(),payment:f.payment.value,change,subtotalCents,deliveryFee,id:crypto.randomUUID(),token:demo?'':crypto.randomUUID()};
 }
 function orderText(o){
- const parts=[(o.demonstration?'SIMULAÇÃO — ':'')+o.business,'','Itens:'];
- for(const item of o.items)parts.push(item.quantity+'× '+item.name+' — '+fmt(item.unitPriceCents*item.quantity));
- parts.push('','Subtotal: '+fmt(o.subtotalCents),'Entrega: '+(o.deliveryFeeCents===null?'a combinar':fmt(o.deliveryFeeCents)),o.totalCents===null?'Total sem entrega: '+fmt(o.subtotalCents):'Total estimado: '+fmt(o.totalCents),'','Cliente: '+o.customer,'Recebimento: '+(o.fulfillment==='delivery'?'Entrega':'Retirada'));
- if(o.address)parts.push('Endereço: '+o.address.street+', '+o.address.district+', '+o.address.city+(o.address.extra?' — '+o.address.extra:''));
- else parts.push('Retirada: '+(o.pickupAddress||'Bairro da Barra (endereço a confirmar)'));
- parts.push('Pagamento: '+o.payment);
- if(o.notes)parts.push('Observações: '+o.notes);
- parts.push('',o.demonstration?'Pedido fictício, destinado apenas ao painel de testes.':'Aguardando confirmação do estabelecimento.');
- return parts.join('\n');
+ const a=[(demo?'SIMULAÇÃO — ':'')+(store.business_name||'ROT10 Delivery'),'','Itens:'];
+ for(const i of o.items)a.push(i.quantity+'× '+i.name+' — '+fmt(i.quantity*i.unitPriceCents));
+ a.push('','Subtotal: '+fmt(o.subtotalCents),'Entrega: '+fmt(o.deliveryFee),'Total: '+fmt(o.subtotalCents+o.deliveryFee),'','Cliente: '+o.customer.name);
+ if(!demo)a.push('Telefone: '+o.customer.phone);
+ const c=o.customer;
+ if(o.fulfillment==='delivery')a.push('Entrega: '+[c.street,c.houseNumber,c.district,c.extra,'Balneário Camboriú – SC'].filter(Boolean).join(', '));else a.push('Retirada: '+(store.pickup_address||'ROT10'));
+ a.push('Pagamento: '+names[o.payment]);if(o.change!==null)a.push('Troco para: '+fmt(o.change));if(c.notes)a.push('Observações: '+c.notes);return a.join('\n');
 }
-form.addEventListener('submit',e=>{
- e.preventDefault();if(!menuReady||menuLoading||sending||!count())return;
- if(lines().length>10||lines().some(l=>l.quantity>9)){$('status').textContent='Limite de teste: 10 tipos de produto e 9 unidades por tipo.';return;}
- const o=buildOrder();
-  if (o.payment === 'Dinheiro') {
-  const value = form.elements.changeFor.value;
-  if (value !== '') {
-    const cents = Math.round(Number(value) * 100);
-    const minimum = o.totalCents ?? o.subtotalCents;
-    if (!Number.isSafeInteger(cents) || cents < minimum) {
-      $('status').textContent = 'Informe um valor de troco igual ou superior ao total.';
-      return;
-    }
-    o.notes = 'Troco para ' + fmt(cents);
-  } else {
-    o.notes = 'Troco não solicitado';
-  }
-  }
- if(!o.payment){$('status').textContent='Selecione a forma de pagamento.';return;}
- preparedOrder=o;
- if(!requestId)requestId=crypto.randomUUID();
- $('orderPreview').textContent=orderText(o);$('preview').hidden=false;
- $('sendOrder').hidden=false;$('sendOrder').disabled=false;
- $('status').textContent='Revise o resumo. O banco recalculará os preços ao registrar a simulação.';
- $('preview').scrollIntoView({block:'nearest',behavior:'smooth'});
-});
-form.addEventListener('input',invalidate);
-form.addEventListener('change',()=>{invalidate();renderMode();});
-$('copyOrder').onclick=async()=>{
- if($('preview').hidden)return;
- const summary=$('orderPreview').textContent;
- try{await navigator.clipboard.writeText(summary);$('status').textContent='Resumo copiado.';}
- catch{ const area=document.createElement('textarea');area.value=summary;$('preview').append(area);area.select();try{if(document.execCommand('copy'))$('status').textContent='Resumo copiado.';else $('status').textContent='Selecione e copie o resumo acima.';}catch{$('status').textContent='Selecione e copie o resumo acima.';}area.remove(); }
-};
+form.addEventListener('submit',e=>{e.preventDefault();if(!count()||locked()||!canOrder())return;try{prepared=build();$('orderPreview').textContent=orderText(prepared);$('preview').hidden=false;$('sendOrder').hidden=false;$('sendOrder').disabled=false;$('sendOrder').textContent=demo?'Enviar pedido de teste':'Confirmar e enviar pedido';$('trackSent').hidden=true;$('whatsappSent').hidden=true;status('Revise o pedido antes de enviar.');$('preview').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){status(e.message);}});
+form.addEventListener('input',invalidate);form.addEventListener('change',()=>{invalidate();renderMode();});
+async function copy(text){try{await navigator.clipboard.writeText(text);return true;}catch{const a=el('textarea');a.value=text;const host=dialog.open?dialog:document.body;host.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch{}a.remove();return ok;}}
+$('copyOrder').onclick=async()=>status(await copy($('orderPreview').textContent)?'Resumo copiado.':'Selecione o resumo para copiar.');
+function codeFor(o){return demo?o.id:o.id+'.'+o.token;}
+function confirmOrder(o){
+ uncertain=false;cart=Object.create(null);saveCart();rememberTracking(codeFor(o));$('orderPreview').textContent=orderText(o)+'\n\nPedido registrado: '+o.id;
+ $('sendOrder').hidden=true;$('trackSent').hidden=false;
+ if(!demo&&/^55\d{10,11}$/.test(store.whatsapp||'')){$('whatsappSent').href='https://wa.me/'+store.whatsapp+'?text='+encodeURIComponent(orderText(o)+'\n\nPedido já registrado no aplicativo: '+o.id+'\nApenas encaminhamento do mesmo pedido.');$('whatsappSent').hidden=false;}
+ status(demo?'Pedido de teste registrado. Nenhuma compra real foi realizada.':'Pedido registrado! Acompanhe a confirmação da loja. O WhatsApp é opcional e não cria outro pedido.');
+ prepared=null;
+}
 $('sendOrder').onclick=async()=>{
- if(!preparedOrder||!requestId||sending||!menuReady)return;
- sending=true;const sentId=requestId;
- $('sendOrder').disabled=true;$('prepareOrder').disabled=true;$('closeCart').disabled=true;
- for(const input of form.querySelectorAll('input,select,textarea'))input.disabled=true;
- renderCart();$('status').textContent='Registrando pedido fictício...';
- const payments = {
-  'Pix': 'Pix',
-  'Dinheiro': 'Dinheiro',
-  'Cartão de crédito': 'CartaoCredito',
-  'Cartão de débito': 'CartaoDebito'
+ if(!prepared||sending||(!uncertain&&!canOrder()))return;const o=prepared;
+ sending=true;renderMode();$('sendOrder').disabled=true;$('closeCart').disabled=true;status('Registrando pedido...');
+ const args={p_items:o.items.map(i=>({id:i.id,quantity:i.quantity})),p_fulfillment:o.fulfillment,p_payment:o.payment,p_request:o.id,p_change_for_cents:o.change};
+ if(!demo)Object.assign(args,{p_tracking_token:o.token,p_customer:o.customer,p_expected_subtotal:o.subtotalCents,p_expected_fee:o.deliveryFee});
+ // Guarda apenas o código de rastreamento, nunca dados pessoais.
+ rememberTracking(codeFor(o));
+ try{const r=await rpc(demo?'rot10_test_order_v2':'rot10_checkout_v3',args);if(r!==o.id)throw new Error('Servidor não confirmou o pedido.');confirmOrder(o);}
+ catch(e){
+  uncertain=!e.definite;
+  if(uncertain){status('Não foi possível confirmar. Tente novamente com o MESMO pedido ou consulte o código. Não faça outro pedido ainda.');$('sendOrder').textContent='Tentar novamente (mesmo pedido)';$('trackSent').hidden=false;}
+  else{status('Pedido não registrado: '+e.message+' Feche a sacola e atualize o cardápio, se necessário.');$('sendOrder').textContent='Tentar novamente';}
+ }finally{sending=false;$('closeCart').disabled=false;$('sendOrder').disabled=false;renderMode();}
 };
-
-const changeValue = form.elements.changeFor.value;
-
-const body = {
-  p_items: preparedOrder.items.map(i => ({
-    id: i.id,
-    quantity: i.quantity
-  })),
-  p_fulfillment: preparedOrder.fulfillment,
-  p_payment: payments[preparedOrder.payment],
-  p_request: sentId,
-  p_change_for_cents:
-    preparedOrder.payment === 'Dinheiro' && changeValue !== ''
-      ? Math.round(Number(changeValue) * 100)
-      : null
-};
-
-let success = false;
-try {
-  const response = await fetch(API_BASE+'/rest/v1/rpc/rot10_test_order_v2',{
-   method:'POST',headers:{apikey:API_KEY,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',redirect:'error'
-  });
-  const result=await response.json();
-  if(!response.ok)throw new Error(result?.message||'Erro de conexão ('+response.status+').');
-  if(result!==sentId)throw new Error('O banco não confirmou o identificador do pedido.');
-  success=true;cart=Object.create(null);persist();rememberTracking(sentId);$('trackSent').hidden=false;
-  $('orderPreview').textContent=orderText(preparedOrder)+'\n\nPedido fictício registrado: '+sentId;
-  $('status').textContent='Pedido de teste recebido! Abra o painel administrativo e toque em Atualizar. Nenhuma compra real foi realizada.';
-  $('sendOrder').hidden=true;
- }catch(e){$('status').textContent='Não foi possível confirmar o pedido. '+(e?.message||'')+' Tente novamente com o mesmo resumo para evitar duplicação.';}
- finally{
-  sending=false;for(const input of form.querySelectorAll('input,select,textarea'))input.disabled=false;
-  $('closeCart').disabled=false;$('sendOrder').disabled=success;renderCart();
-  if(success){preparedOrder=null;requestId=null;}
- }
-};
-dialog.addEventListener('cancel',e=>{if(sending)e.preventDefault();});
-function openCart(){if(!menuReady||menuLoading)return;renderMode();if(!dialog.open)dialog.showModal();}
-$('openCart').onclick=openCart;$('topCart').onclick=openCart;$('closeCart').onclick=()=>dialog.close();
-$('search').addEventListener('input',renderProducts);
-$('demoNotice').hidden=!CONFIG.demo;$('testHint').hidden=!CONFIG.demo;
-$('prepareOrder').textContent=CONFIG.demo?'Simular pedido':'Revisar pedido';
-function categoryIcon(category){
- const label=normalize(category);
- if(label.includes('hot'))return '🌭';
- if(label.includes('lanche')||label.includes('hamb'))return '🍔';
- if(label.includes('acai'))return '🥣';
- if(label.includes('bebida'))return '🥤';
- if(label.includes('porc'))return '🍟';
- return '🍽️';
-}
-function safeImage(value){
- try{const url=new URL(value);return url.protocol==='https:'?url.href:'';}catch{return '';}
-}
-async function publicRead(path){
- const res=await fetch(API_BASE+'/rest/v1/'+path,{headers:{apikey:API_KEY},cache:'no-store',redirect:'error'});
- if(!res.ok)throw new Error('Erro de conexão ('+res.status+').');
- const body=await res.json();
- if(!Array.isArray(body))throw new Error('Resposta inválida.');
- return body;
-}
-async function loadMenu(){
- if(menuLoading||dialog.open||sending)return;
- menuLoading=true;menuReady=false;menuFailed=false;
- $('refreshMenu').disabled=true;$('menuStatus').textContent='Carregando cardápio...';
- PRODUCTS=[];productById.clear();invalidate();renderProducts();renderCart();
- try{
-  const [rows,config]=await Promise.all([
-   publicRead('products?select=id,name,description,category,price_cents,image_url,available&available=eq.true&order=created_at.asc&limit=500'),
-   publicRead('store_settings?select=business_name,delivery_fee_cents,pickup_address,opening_hours,is_open&id=eq.1')
-  ]);
-  if(config.length!==1)throw new Error('Configurações indisponíveis.');
-  const store=config[0];
-  PRODUCTS=rows.filter(p=>typeof p.id==='string'&&typeof p.name==='string'&&typeof p.category==='string'&&Number.isSafeInteger(p.price_cents)&&p.price_cents>=0&&p.available===true).map(p=>({
-   id:p.id,name:p.name,category:p.category,description:String(p.description||''),priceCents:p.price_cents,image:safeImage(p.image_url),icon:categoryIcon(p.category)
-  }));
-  for(const p of PRODUCTS)productById.set(p.id,p);
-  let removed=0;
-  for(const id of Object.keys(cart))if(!productById.has(id)){removed+=cart[id];delete cart[id];}
-  persist();
-  if(!PRODUCTS.some(p=>p.category===activeCategory))activeCategory='Todos';
-  CONFIG.businessName=String(store.business_name||'ROT10 Delivery');
-  CONFIG.pickupAddress=String(store.pickup_address||'');
-  CONFIG.deliveryFeeCents=Number.isSafeInteger(store.delivery_fee_cents)&&store.delivery_fee_cents>=0?store.delivery_fee_cents:null;
-  const state=store.is_open?'Aberto (teste)':'Fechado (teste)';
-  $('menuStatus').textContent='Cardápio atualizado · '+state+(removed?' · Itens indisponíveis removidos da sacola.':'');
-  menuReady=true;
- }catch(e){
-  menuFailed=true;PRODUCTS=[];productById.clear();$('menuStatus').textContent='Não foi possível conectar. Toque em Atualizar para tentar novamente.';
- }finally{
-  menuLoading=false;$('refreshMenu').disabled=false;renderCategories();renderProducts();renderMode();
- }
-}
-// Rastreamento de testes: somente o identificador e o status, sem dados pessoais.
-const TRACK_STORAGE='rot10-last-test-order-v1';
-const TRACK_STATES={received:'Pedido recebido',preparing:'Preparando',ready:'Pronto',out_for_delivery:'Saiu para entrega',delivered:'Entregue',cancelled:'Cancelado'};
-const TRACK_ORDER=['received','preparing','ready','out_for_delivery','delivered'];
-let trackedId='',trackBusy=false,trackVersion=0;
-const validId=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
-function rememberTracking(id){
- if(!validId(id))return;
- trackedId=id.toLowerCase();trackVersion++;
- $('trackInput').value=trackedId;$('trackId').textContent='Código: '+trackedId;
- $('trackResult').textContent='Consultando status...';$('trackSteps').replaceChildren();
- try{localStorage.setItem(TRACK_STORAGE,trackedId);}catch{}
- $('trackingBody').hidden=false;$('toggleTrack').textContent='Ocultar';
-}
-function paintTrack(state){
- const known=Object.prototype.hasOwnProperty.call(TRACK_STATES,state);
- $('trackResult').textContent=known?TRACK_STATES[state]:'Pedido de teste não encontrado.';
- $('trackSteps').replaceChildren();
- if(!known||state==='cancelled')return;
- const current=TRACK_ORDER.indexOf(state);
- TRACK_ORDER.forEach((key,i)=>{
-  const text=key==='out_for_delivery'?'Saiu para entrega (se aplicável)':TRACK_STATES[key];
-  $('trackSteps').append(element('div','track-step'+(i<current?' done':i===current?' current':''),(i<current?'✓ ':i===current?'● ':'○ ')+text));
- });
-}
-async function queryTrack(){
- if(!trackedId||trackBusy||$('trackingBody').hidden)return;
- trackBusy=true;$('lookup').disabled=true;
- const version=trackVersion,id=trackedId;
- try{
-  const r=await fetch(API_BASE+'/rest/v1/rpc/rot10_test_status',{method:'POST',headers:{apikey:API_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_request:id}),cache:'no-store',redirect:'error'});
-  if(!r.ok)throw new Error('Erro ao consultar pedido.');
-  const status=await r.json();if(version===trackVersion)paintTrack(status);
- }catch{if(version===trackVersion)$('trackResult').textContent='Não foi possível atualizar. Tente novamente.';}
- finally{trackBusy=false;$('lookup').disabled=false;}
-}
-$('trackForm').addEventListener('submit',e=>{
- e.preventDefault();const id=$('trackInput').value.trim();
- if(!validId(id)){$('trackResult').textContent='Informe um código de pedido válido.';return;}
- rememberTracking(id);queryTrack();
-});
-$('toggleTrack').onclick=()=>{
- const open=$('trackingBody').hidden;$('trackingBody').hidden=!open;$('toggleTrack').textContent=open?'Ocultar':'Consultar';if(open)queryTrack();
-};
-$('trackSent').onclick=()=>{dialog.close();$('trackingBody').hidden=false;$('toggleTrack').textContent='Ocultar';queryTrack();$('tracking').scrollIntoView({behavior:'smooth',block:'start'});};
-try{const last=localStorage.getItem(TRACK_STORAGE);if(validId(last)){rememberTracking(last);$('trackingBody').hidden=true;$('toggleTrack').textContent='Consultar';}}catch{}
+function openCart(){if(!menuReady||loading)return;renderMode();if(!dialog.open)dialog.showModal();}
+$('topCart').onclick=openCart;$('openCart').onclick=openCart;$('closeCart').onclick=()=>dialog.close();dialog.addEventListener('cancel',e=>{if(sending)e.preventDefault();});$('search').oninput=renderProducts;
+function validCode(v){if(typeof v!=='string')return false;const a=v.split('.');return demo?a.length===1&&UUID.test(a[0]):a.length===2&&a.every(x=>UUID.test(x))&&a[0]!==a[1];}
+function rememberTracking(v){if(!validCode(v))return;trackCode=v.toLowerCase();trackVersion++;trackResult=null;$('trackInput').value=trackCode;$('trackId').textContent='Guarde este código para consultar o pedido.';$('copyTrack').hidden=false;$('trackResult').textContent='Pronto para consultar.';$('trackSteps').replaceChildren();try{localStorage.setItem(TRACK_KEY,trackCode);}catch{}}
+function paintTrack(s){trackResult=s;$('trackResult').textContent=states[s]||'Pedido ainda não encontrado.';$('trackSteps').replaceChildren();if(!states[s]||s==='cancelled')return;const order=['received','preparing','ready','out_for_delivery','delivered'],cur=order.indexOf(s);for(const [i,k] of order.entries())$('trackSteps').append(el('div',(i<cur?'✓ ':i===cur?'● ':'○ ')+(k==='out_for_delivery'?'Saiu para entrega (se aplicável)':states[k]),'track-step'+(i<cur?' done':i===cur?' current':'')));}
+async function queryTrack(){if(!trackCode||tracking||$('trackingBody').hidden)return;tracking=true;const version=trackVersion;const [id,token]=trackCode.split('.');$('lookup').disabled=true;try{const s=await rpc(demo?'rot10_test_status':'rot10_order_status',demo?{p_request:id}:{p_request:id,p_tracking_token:token});if(version===trackVersion){paintTrack(s);if(uncertain&&prepared&&codeFor(prepared)===trackCode&&states[s]){confirmOrder(prepared);paintTrack(s);renderMode();}}}catch{if(version===trackVersion)$('trackResult').textContent='Não foi possível consultar. Tente novamente.';}finally{tracking=false;$('lookup').disabled=false;}}
+$('toggleTrack').onclick=()=>{const b=$('trackingBody');b.hidden=!b.hidden;$('toggleTrack').textContent=b.hidden?'Consultar':'Ocultar';if(!b.hidden)queryTrack();};
+$('trackForm').onsubmit=e=>{e.preventDefault();const v=$('trackInput').value.trim();if(!validCode(v)){$('trackResult').textContent='Informe o código completo de acompanhamento.';return;}rememberTracking(v);queryTrack();};
+$('trackSent').onclick=()=>{dialog.close();$('trackingBody').hidden=false;$('toggleTrack').textContent='Ocultar';queryTrack();$('tracking').scrollIntoView({behavior:'smooth'});};
+$('copyTrack').onclick=async()=>{$('trackResult').textContent=await copy(trackCode)?'Código copiado.':'Não foi possível copiar. Selecione o código no campo.';};
+try{const last=localStorage.getItem(TRACK_KEY);if(validCode(last))rememberTracking(last);}catch{}
 setInterval(()=>{if(document.visibilityState==='visible')queryTrack();},10000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')queryTrack();});
-// PWA: instalação no navegador e navegação com aviso offline.
-let installPrompt=null;
-const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-if(!standalone)$('installArea').hidden=false;
-window.addEventListener('beforeinstallprompt',event=>{
- event.preventDefault();installPrompt=event;$('installArea').hidden=false;$('installStatus').textContent='';
-});
-$('installApp').onclick=async()=>{
- if(installPrompt){
-  const prompt=installPrompt;installPrompt=null;
-  try{await prompt.prompt();const choice=await prompt.userChoice;
-   $('installStatus').textContent=choice.outcome==='accepted'?'Solicitação de instalação aceita.':'Instalação cancelada. Você pode usar o menu do navegador.';
-  }catch{$('installStatus').textContent='Abra o menu do Chrome e escolha Instalar aplicativo ou Adicionar à tela inicial.';}
- }else $('installStatus').textContent='Abra o link pelo Chrome e use o menu ⋮: Instalar aplicativo ou Adicionar à tela inicial.';
-};
-window.addEventListener('appinstalled',()=>{$('installArea').hidden=true;installPrompt=null;});
-if('serviceWorker' in navigator&&location.protocol==='https:'){
- navigator.serviceWorker.register('./sw.js').catch(()=>{$('installStatus').textContent='Instalação ainda indisponível. Atualize após a publicação dos arquivos.';});
-}
-$('refreshMenu').onclick=loadMenu;
-window.addEventListener('focus',()=>{if(!dialog.open)loadMenu();});
-renderCategories();renderProducts();renderMode();loadMenu();
+setInterval(()=>{if(document.visibilityState==='visible')refreshState();},30000);
+window.addEventListener('focus',()=>{if(dialog.open||locked())refreshState();else loadMenu();queryTrack();});
+let installPrompt=null;if(!matchMedia('(display-mode: standalone)').matches&&navigator.standalone!==true)$('installArea').hidden=false;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installArea').hidden=false;});$('installApp').onclick=async()=>{if(installPrompt){try{await installPrompt.prompt();await installPrompt.userChoice;}catch{}installPrompt=null;}else $('installStatus').textContent='Abra pelo Chrome e use o menu ⋮ → Instalar aplicativo ou Adicionar à tela inicial.';};window.addEventListener('appinstalled',()=>{$('installArea').hidden=true;installPrompt=null;});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{$('installStatus').textContent='Instalação ainda indisponível.';});
+$('demoNotice').hidden=!demo;$('refreshMenu').onclick=loadMenu;renderCart();renderState();loadMenu();
 </script>
-</body>
-</html>
+</body></html>
